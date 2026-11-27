@@ -4,9 +4,9 @@ import { useMemo, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, CheckCircle2,
-  ChevronLeft, ChevronRight, Download, Home, Images, LogIn, MessageCircle,
+  ChevronLeft, ChevronRight, Home, Images, LogIn, MessageCircle,
   Package, Play, Plus, Search, ShieldCheck, ShoppingBag, Sparkles, Star,
-  Upload, UserRound, Users, X, Zap
+  Upload, UserRound, Zap
 } from "lucide-react";
 
 const BASE = "/anyx-studio";
@@ -35,10 +35,6 @@ const products = [
   { id: "finals-poster", name: "Finals Poster", category: "Posters", game: "BGMI", price: 299, type: "Finals graphics", tone: "lime", description: "A bold finals-day graphic system for tournament broadcasts, social posts and winner reveals." },
   { id: "team-identity", name: "Team Identity", category: "Stream Assets", game: "Esports", price: 1299, type: "Branding kit", tone: "pink", description: "A compact visual identity kit for teams and creators, including social and stream-ready assets." }
 ];
-
-function StudioLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
-  return <a href={href} className={className}>{children}</a>;
-}
 
 function Dock({ pathname }: { pathname: string }) {
   const links = [
@@ -83,7 +79,7 @@ function HomePage() {
         <p className="anyx-ref-hero-tagline">Your game. Our creative.</p>
         <div className="anyx-ref-hero-actions"><a href={BASE + "/contact"} className="anyx-ref-primary">Start a project <ArrowUpRight size={17}/></a><a href={BASE + "/login"} className="anyx-ref-text-link"><LogIn size={16}/> Customer login</a></div>
       </div>
-      <nav className="anyx-ref-dock" aria-label="Quick navigation"><a href={BASE + "/services"}>Services</a><a href={BASE + "/portfolio"}>Work</a><a href={BASE + "/shop"}>Shop</a><a href={BASE + "/about"}>About</a><a href={BASE + "/contact"} className="dock-cta">Let's talk <ArrowUpRight size={15}/></a></nav>
+      <nav className="anyx-ref-dock" aria-label="Quick navigation"><a href={BASE + "/services"}>Services</a><a href={BASE + "/portfolio"}>Work</a><a href={BASE + "/shop"}>Shop</a><a href={BASE + "/about"}>About</a><a href={BASE + "/contact"} className="dock-cta">&apos;Let's talk <ArrowUpRight size={15}/></a></nav>
       <span className="anyx-hero-index">CREATIVE UNIT / 001</span>
     </section>
 
@@ -104,7 +100,7 @@ function ServicesPage() {
   return <main className="anyx-editorial-page">
     <PageHero eyebrow="ANYX SERVICES / CREATIVE DEPARTMENT" title="MAKE EVERY" accent="DROP COUNT." text="Built for teams, creators and gaming brands that need more than another template." variant="service-page-hero"/>
     <section className="anyx-services-list">{services.map(([name, description], i) => <article key={name}><div className="service-list-number">0{i + 1}</div><div><h2>{name}</h2><p>{description}</p></div><div className="service-list-meta"><span><Check size={15}/> Custom creative direction</span><span><Check size={15}/> Fast review workflow</span><span><Check size={15}/> Ready to publish</span></div><a href={BASE + "/contact"} className="service-list-action">Explore <ArrowUpRight size={19}/></a></article>)}</section>
-    <section className="anyx-service-end"><span>HAVE A BRIEF?</span><h2>WE'LL TURN IT<br/>INTO A VISUAL <em>WEAPON.</em></h2><a href={BASE + "/contact"}>Start a project <ArrowUpRight size={17}/></a></section>
+    <section className="anyx-service-end"><span>HAVE A BRIEF?</span><h2>WE&apos;LL TURN IT<br/>INTO A VISUAL <em>WEAPON.</em></h2><a href={BASE + "/contact"}>Start a project <ArrowUpRight size={17}/></a></section>
   </main>;
 }
 
@@ -156,7 +152,7 @@ function ContactPage() {
   const [game, setGame] = useState(games[0]);
   const [files, setFiles] = useState<string[]>([]);
   function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); setSent(true); }
-  return <main className="anyx-contact-page"><section className="anyx-contact-wrap"><div className="project-head"><div><span className="section-label">START A PROJECT / 01</span><h1>Let's create your next visual drop.</h1><p>Share your requirement, deadline and references. The ANYX team will review it before it moves into production.</p></div><div className="project-steps"><span className="is-current">01 Request</span><span>02 Review</span><span>03 Production</span><span>04 Delivery</span></div></div><form className="project-form" onSubmit={submit}><div className="project-form-main"><label>Your name<input required value={name} onChange={e => setName(e.target.value)} placeholder="Your name or team name"/></label><label>Email for project updates<input type="email" placeholder="you@example.com"/></label><label>What do you need?<select value={service} onChange={e => setService(e.target.value)}>{services.map(([s]) => <option key={s}>{s}</option>)}</select></label><label>Game / community<select value={game} onChange={e => setGame(e.target.value)}>{games.map(g => <option key={g}>{g}</option>)}</select></label><label>Deadline<input type="date"/></label><label className="project-details">Requirements<textarea required placeholder="Tell us about your project, preferred style, deliverables and deadline..."/></label></div><label className="project-upload"><Upload size={23}/><b>Add references</b><span>Images, video or PDF references can be selected for this local preview.</span><input type="file" multiple accept="image/*,video/*,.pdf" onChange={e => setFiles(Array.from(e.target.files || []).map(f => f.name))}/>{files.length > 0 && <small>{files.join(" · ")}</small>}</label><div className="project-form-footer"><div>{sent ? <span className="form-success"><CheckCircle2 size={17}/> Demo request prepared. No data was sent to a server.</span> : <span>UI preview only — submission is not connected.</span>}</div><button type="submit" className="btn btn-primary">{sent ? "Request prepared" : "Preview project request"} <ArrowRight size={17}/></button></div></form></section></main>;
+  return <main className="anyx-contact-page"><section className="anyx-contact-wrap"><div className="project-head"><div><span className="section-label">START A PROJECT / 01</span><h1>&apos;Let's create your next visual drop.</h1><p>Share your requirement, deadline and references. The ANYX team will review it before it moves into production.</p></div><div className="project-steps"><span className="is-current">01 Request</span><span>02 Review</span><span>03 Production</span><span>04 Delivery</span></div></div><form className="project-form" onSubmit={submit}><div className="project-form-main"><label>Your name<input required value={name} onChange={e => setName(e.target.value)} placeholder="Your name or team name"/></label><label>Email for project updates<input type="email" placeholder="you@example.com"/></label><label>What do you need?<select value={service} onChange={e => setService(e.target.value)}>{services.map(([s]) => <option key={s}>{s}</option>)}</select></label><label>Game / community<select value={game} onChange={e => setGame(e.target.value)}>{games.map(g => <option key={g}>{g}</option>)}</select></label><label>Deadline<input type="date"/></label><label className="project-details">Requirements<textarea required placeholder="Tell us about your project, preferred style, deliverables and deadline..."/></label></div><label className="project-upload"><Upload size={23}/><b>Add references</b><span>Images, video or PDF references can be selected for this local preview.</span><input type="file" multiple accept="image/*,video/*,.pdf" onChange={e => setFiles(Array.from(e.target.files || []).map(f => f.name))}/>{files.length > 0 && <small>{files.join(" · ")}</small>}</label><div className="project-form-footer"><div>{sent ? <span className="form-success"><CheckCircle2 size={17}/> Demo request prepared. No data was sent to a server.</span> : <span>UI preview only — submission is not connected.</span>}</div><button type="submit" className="btn btn-primary">{sent ? "Request prepared" : "Preview project request"} <ArrowRight size={17}/></button></div></form></section></main>;
 }
 
 function LoginPage() {
