@@ -148,7 +148,7 @@ function ProductPage({ slug }: { slug: string }) {
 function ContactPage() {
   const [sent, setSent] = useState(false);
   const [name, setName] = useState("");
-  const [service, setService] = useState(services[0][0]);
+  const [service, setService] = useState<string>(services[0][0]);
   const [game, setGame] = useState(games[0]);
   const [files, setFiles] = useState<string[]>([]);
   function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); setSent(true); }
