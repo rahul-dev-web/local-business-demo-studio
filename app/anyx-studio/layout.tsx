@@ -1,11 +1,34 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import "./anyx-studio.css";
 
+const bodyFont = Manrope({
+  subsets: ["latin"],
+  variable: "--font-anyx-body",
+  display: "swap"
+});
+
+const displayFont = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-anyx-display",
+  display: "swap"
+});
+
+const utilityFont = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-anyx-utility",
+  display: "swap"
+});
+
 export const metadata: Metadata = {
-  title: "ANYX Studio — Gaming Creative Studio UI Preview",
-  description: "Front-end UI preview of the ANYX Studio gaming creative website. Backend actions are intentionally disconnected."
+  title: "ANYX Studio — Gaming Creative Studio",
+  description: "A creative studio for gaming teams, creators and competitive communities. Explore concept work, services and digital assets."
 };
 
 export default function AnyxStudioLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  return (
+    <div className={bodyFont.variable + " " + displayFont.variable + " " + utilityFont.variable + " anyx-fonts"}>
+      {children}
+    </div>
+  );
 }
