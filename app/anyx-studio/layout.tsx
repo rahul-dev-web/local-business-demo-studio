@@ -15,6 +15,7 @@ const displayFont = Space_Grotesk({
 });
 
 const utilityFont = IBM_Plex_Mono({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-anyx-utility",
   display: "swap"
