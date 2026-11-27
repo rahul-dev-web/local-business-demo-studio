@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 /* ANYX Studio UI preview — isolated under .anyx-demo so the existing demo hub is untouched. */
 .anyx-demo{min-height:100vh;background:#f3f2f0;color:#17151b;font-family:Arial,Helvetica,sans-serif;line-height:1.5;position:relative;isolation:isolate;padding-bottom:112px}
 .anyx-demo *{box-sizing:border-box}
@@ -494,4 +496,1609 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .anyx-roaming-rocket { transition: none !important; }
+}
+
+
+/* ANYX Studio — complete multi-page typography and spacing system.
+   Display: Space Grotesk (expressive, modern gaming identity).
+   Body: Manrope (clear, generous reading rhythm).
+   Utility labels: IBM Plex Mono (technical accent).
+   Page palettes, component sizing and layout character remain intact. */
+.anyx-demo {
+  --anyx-font-body: "Manrope", "Segoe UI", Arial, sans-serif;
+  --anyx-font-display: "Space Grotesk", "Manrope", sans-serif;
+  --anyx-font-utility: "IBM Plex Mono", ui-monospace, monospace;
+  --anyx-ink: #17151b;
+  --anyx-muted: #706a75;
+  font-family: var(--anyx-font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.anyx-demo :is(h1, h2, h3, h4) {
+  font-family: var(--anyx-font-display) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.08 !important;
+  text-wrap: balance;
+  font-kerning: normal;
+}
+
+.anyx-demo p {
+  line-height: 1.72;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+.anyx-demo :is(button, input, select, textarea, a) {
+  font-family: var(--anyx-font-body);
+}
+
+.anyx-demo :is(button, .anyx-ref-primary, .anyx-ref-text-link, .anyx-dock-links a, .anyx-dock-support) {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.anyx-demo :is(.anyx-ref-kicker, .anyx-showcase-head > span, .anyx-page-hero .anyx-editorial-container > span,
+  .anyx-hero-stamp, .anyx-services-list .service-list-number, .anyx-service-end > span,
+  .portfolio-wall-item > span, .about-copy > span, .about-stat > span, .anyx-about-values article > span,
+  .anyx-about-note > span, .shop-kicker-row, .shop-cart-count, .anyx-shop-featured-head > div > span,
+  .catalog-head > div > span, .shop-cover > span, .shop-card-copy > span, .anyx-breadcrumb,
+  .anyx-mini-label, .anyx-product-stage > span, .anyx-product-stage > small, .section-label,
+  .project-steps span, .anyx-login-intro > span, .anyx-login-kicker, .workspace-brand > span,
+  .workspace-sidebar > span, .workspace-heading > div > span, .workspace-section-head > div > span,
+  .workspace-stats article > span, .workspace-table-head, .task-card-top > span,
+  .customer-project-card > div:first-child > span) {
+  font-family: var(--anyx-font-utility);
+  font-weight: 500;
+  letter-spacing: .075em;
+  line-height: 1.45;
+}
+
+/* HOME — keep its airy, pastel-led character without compressed display text. */
+.anyx-demo .anyx-ref-hero-copy h1 {
+  font-size: clamp(3.8rem, 7.1vw, 7.5rem);
+  font-weight: 700 !important;
+  line-height: .98 !important;
+  letter-spacing: -.045em !important;
+  margin-top: 28px;
+}
+
+.anyx-demo .anyx-ref-hero-tagline {
+  max-width: 560px;
+  margin-top: 25px;
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.anyx-demo .anyx-ref-hero-actions {
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.anyx-demo .anyx-showcase-head h2,
+.anyx-demo .anyx-shop-featured-head h2,
+.anyx-demo .anyx-ref-games h2 {
+  line-height: 1.04 !important;
+  letter-spacing: -.04em !important;
+}
+
+.anyx-demo .anyx-showcase-head p {
+  margin-top: 19px;
+  line-height: 1.75;
+}
+
+.anyx-demo .anyx-showcase-card strong,
+.anyx-demo .anyx-featured-drop > strong {
+  font-family: var(--anyx-font-display) !important;
+  font-weight: 650 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.035em !important;
+}
+
+.anyx-demo .anyx-showcase-card small,
+.anyx-demo .anyx-featured-drop > small {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* SHARED EDITORIAL HERO — Services, Portfolio and About. */
+.anyx-demo .anyx-page-hero {
+  min-height: 535px;
+  padding-bottom: 68px;
+}
+
+.anyx-demo .anyx-page-hero h1 {
+  max-width: 1000px;
+  margin-top: 24px;
+  font-size: clamp(3.7rem, 8.4vw, 8rem);
+  font-weight: 700 !important;
+  line-height: .98 !important;
+  letter-spacing: -.05em !important;
+}
+
+.anyx-demo .anyx-page-hero p {
+  max-width: 440px;
+  margin-top: 26px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.anyx-demo .anyx-page-hero span {
+  display: inline-block;
+  line-height: 1.5;
+}
+
+.anyx-demo .anyx-hero-stamp {
+  font-family: var(--anyx-font-utility);
+  line-height: 1.45;
+  letter-spacing: .08em;
+}
+
+/* SERVICES — separate service names, descriptions and delivery details. */
+.anyx-demo .anyx-services-list {
+  padding-top: 30px;
+  padding-bottom: 92px;
+}
+
+.anyx-demo .anyx-services-list article {
+  gap: clamp(16px, 2.1vw, 28px);
+  padding: 34px 0;
+}
+
+.anyx-demo .anyx-services-list h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.05vw, 3.2rem);
+  font-weight: 650 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.04em !important;
+}
+
+.anyx-demo .anyx-services-list p {
+  max-width: 410px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.72;
+}
+
+.anyx-demo .service-list-meta {
+  gap: 11px;
+}
+
+.anyx-demo .service-list-meta span {
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.anyx-demo .service-list-action {
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.anyx-demo .anyx-service-end h2 {
+  font-size: clamp(2.8rem, 6vw, 6.2rem);
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+}
+
+.anyx-demo .anyx-service-end > a {
+  min-height: 48px;
+  padding: 14px 20px;
+  font-weight: 700;
+}
+
+/* PORTFOLIO — stronger breathing room and readable project titles. */
+.anyx-demo .anyx-portfolio-wall {
+  gap: 12px;
+  padding: 12px;
+}
+
+.anyx-demo .portfolio-wall-item {
+  min-height: 350px;
+  padding: clamp(22px, 2.4vw, 34px);
+}
+
+.anyx-demo .portfolio-wall-item h2 {
+  margin-top: 12px;
+  font-size: clamp(1.8rem, 2.7vw, 2.8rem);
+  font-weight: 650 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
+}
+
+.anyx-demo .portfolio-wall-item > a {
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.anyx-demo .wall-backword {
+  font-family: var(--anyx-font-display);
+  font-weight: 700;
+  letter-spacing: -.065em;
+}
+
+/* ABOUT — retain the bold split composition while opening its type rhythm. */
+.anyx-demo .about-big-copy {
+  font-family: var(--anyx-font-display) !important;
+  font-size: clamp(3rem, 5.35vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.05em;
+}
+
+.anyx-demo .about-copy {
+  padding: clamp(28px, 3vw, 42px);
+}
+
+.anyx-demo .about-copy p {
+  margin: 19px 0 23px;
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.anyx-demo .about-copy a {
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.anyx-demo .about-stat b {
+  font-family: var(--anyx-font-display);
+  font-weight: 650;
+  letter-spacing: -.055em;
+}
+
+.anyx-demo .anyx-about-values article {
+  padding: 34px clamp(22px, 2.5vw, 36px);
+}
+
+.anyx-demo .anyx-about-values h2 {
+  margin-top: 42px;
+  font-size: 1.35rem;
+  font-weight: 650 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.025em !important;
+}
+
+.anyx-demo .anyx-about-values p {
+  margin-top: 13px;
+  font-size: 13px;
+  line-height: 1.72;
+}
+
+.anyx-demo .anyx-about-note h2 {
+  margin: 20px 0 22px;
+  font-size: clamp(2.8rem, 5.8vw, 5.7rem);
+  font-weight: 700 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -.045em !important;
+}
+
+.anyx-demo .anyx-about-note p {
+  line-height: 1.8;
+}
+
+/* SHOP — editorial product storytelling, consistent catalog rhythm. */
+.anyx-demo .anyx-shop-title {
+  margin-top: 62px;
+  max-width: 64%;
+}
+
+.anyx-demo .anyx-shop-title h1 {
+  font-size: clamp(3.8rem, 8.5vw, 8.2rem);
+  font-weight: 700 !important;
+  line-height: .98 !important;
+  letter-spacing: -.05em !important;
+}
+
+.anyx-demo .anyx-shop-title p {
+  margin-top: 25px;
+  max-width: 410px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.anyx-demo .shop-hero-art > b {
+  font-family: var(--anyx-font-display);
+  font-weight: 650;
+  letter-spacing: -.045em;
+}
+
+.anyx-demo .shop-collection-heading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 650 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em !important;
+}
+
+.anyx-demo .shop-collection-heading > a,
+.anyx-demo .anyx-shop-featured-head > a {
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.anyx-demo .shop-collection-tiles {
+  gap: 12px;
+}
+
+.anyx-demo .shop-collection-tiles button {
+  gap: 3px;
+  padding: 20px;
+}
+
+.anyx-demo .shop-collection-tiles b {
+  font-family: var(--anyx-font-display);
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+
+.anyx-demo .shop-collection-tiles span {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.anyx-demo .anyx-shop-featured-head h2 {
+  margin-top: 15px;
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  line-height: 1.04 !important;
+}
+
+.anyx-demo .anyx-featured-drop {
+  padding: 24px;
+}
+
+.anyx-demo .anyx-featured-drop > strong {
+  margin-top: 10px;
+  font-size: clamp(1.55rem, 2.35vw, 2.35rem);
+}
+
+.anyx-demo .anyx-featured-drop > small {
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.anyx-demo .catalog-head h2 {
+  font-size: clamp(2rem, 3.7vw, 3.45rem);
+  font-weight: 650 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
+}
+
+.anyx-demo .shop-search {
+  min-height: 46px;
+}
+
+.anyx-demo .shop-search input {
+  min-width: 0;
+  font-size: 13px;
+}
+
+.anyx-demo .shop-filter-row {
+  gap: 9px;
+  padding-top: 24px;
+  padding-bottom: 26px;
+}
+
+.anyx-demo .shop-filter-row button {
+  min-height: 40px;
+  padding-inline: 16px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.anyx-demo .anyx-shop-grid {
+  gap: 20px;
+}
+
+.anyx-demo .shop-cover {
+  padding: 22px;
+}
+
+.anyx-demo .shop-cover > b {
+  margin-top: 10px;
+  font-family: var(--anyx-font-display);
+  font-size: clamp(1.55rem, 2.35vw, 2.2rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+.anyx-demo .shop-cover > i {
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+.anyx-demo .shop-card-copy {
+  padding: 19px;
+}
+
+.anyx-demo .shop-card-copy h3 {
+  margin: 8px 0 17px;
+  font-size: 19px;
+  font-weight: 650 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em !important;
+}
+
+.anyx-demo .shop-card-copy > div > b {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.anyx-demo .shop-card-copy button {
+  min-height: 38px;
+  padding: 9px 15px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.anyx-demo .anyx-shop-bottom-cta h2 {
+  margin: 20px 0 26px;
+  font-size: clamp(3rem, 6.3vw, 6rem);
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+}
+
+.anyx-demo .anyx-shop-bottom-cta > a {
+  min-height: 48px;
+  padding: 14px 20px;
+  font-weight: 700;
+}
+
+/* PRODUCT DETAIL — improve title/description separation and controls. */
+.anyx-demo .anyx-product-page {
+  padding-top: 38px;
+}
+
+.anyx-demo .anyx-breadcrumb {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.anyx-demo .anyx-product-layout {
+  gap: clamp(26px, 3.6vw, 48px);
+  margin-top: 28px;
+}
+
+.anyx-demo .anyx-product-stage {
+  min-height: 530px;
+  padding: 32px;
+}
+
+.anyx-demo .anyx-product-stage > strong {
+  max-width: 82%;
+  margin-top: 15px;
+  font-family: var(--anyx-font-display);
+  font-size: clamp(2.7rem, 5.4vw, 5.2rem);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+.anyx-demo .anyx-product-info h1 {
+  margin-top: 16px;
+  font-size: clamp(2.6rem, 4.5vw, 4.35rem);
+  font-weight: 700 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -.045em !important;
+}
+
+.anyx-demo .product-rating {
+  gap: 8px;
+  margin-top: 19px;
+  line-height: 1.5;
+}
+
+.anyx-demo .product-description {
+  margin: 22px 0 23px;
+  font-size: 14px;
+  line-height: 1.82;
+}
+
+.anyx-demo .product-price {
+  font-family: var(--anyx-font-display);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.anyx-demo .product-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 21px;
+}
+
+.anyx-demo .product-add,
+.anyx-demo .product-buy {
+  min-height: 48px;
+  padding-inline: 18px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.anyx-demo .product-assurance {
+  gap: 13px;
+  margin-top: 26px;
+  padding: 18px;
+}
+
+.anyx-demo .product-assurance span {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.anyx-demo .product-includes {
+  margin-top: 29px;
+  padding-top: 24px;
+}
+
+.anyx-demo .product-includes h2 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+}
+
+.anyx-demo .product-includes > div {
+  padding: 11px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.anyx-demo .review-box {
+  margin-top: 24px;
+  padding: 18px;
+}
+
+.anyx-demo .review-box p {
+  line-height: 1.6;
+}
+
+/* CONTACT — prevent form labels, upload controls and intro copy from crowding. */
+.anyx-demo .anyx-contact-page {
+  padding-top: 76px;
+}
+
+.anyx-demo .project-head {
+  align-items: flex-start;
+  gap: 34px;
+}
+
+.anyx-demo .project-head h1 {
+  max-width: 680px;
+  margin-top: 16px;
+  font-size: clamp(2.65rem, 4.8vw, 5rem);
+  font-weight: 700 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.045em !important;
+}
+
+.anyx-demo .project-head p {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.anyx-demo .project-steps {
+  gap: 12px;
+  padding: 16px;
+}
+
+.anyx-demo .project-steps span {
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.anyx-demo .project-form {
+  margin-top: 34px;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+
+.anyx-demo .project-form-main {
+  gap: 22px;
+}
+
+.anyx-demo .project-form label {
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.anyx-demo .project-form input,
+.anyx-demo .project-form select,
+.anyx-demo .project-form textarea {
+  min-height: 48px;
+  padding: 13px 15px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.anyx-demo .project-form textarea {
+  min-height: 150px;
+}
+
+.anyx-demo .project-upload {
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 23px;
+  border-radius: 6px;
+}
+
+.anyx-demo .project-upload span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.anyx-demo .project-upload input {
+  min-height: 0;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.anyx-demo .project-upload small {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.anyx-demo .project-form-footer {
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 22px;
+}
+
+.anyx-demo .project-form-footer > div {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.anyx-demo .btn {
+  min-height: 46px;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* LOGIN — distinct two-panel access page with less compressed display copy. */
+.anyx-demo .anyx-login-shell {
+  min-height: 720px;
+}
+
+.anyx-demo .anyx-login-intro {
+  padding: 70px clamp(34px, 7vw, 108px);
+}
+
+.anyx-demo .anyx-login-intro h1 {
+  margin-top: 27px;
+  font-size: clamp(3.5rem, 6.5vw, 6.8rem);
+  font-weight: 700 !important;
+  line-height: .99 !important;
+  letter-spacing: -.05em !important;
+}
+
+.anyx-demo .anyx-login-intro p {
+  margin: 27px 0 0;
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.anyx-demo .anyx-login-intro > div {
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.anyx-demo .anyx-login-intro > div b {
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.anyx-demo .anyx-login-panel {
+  padding: 60px clamp(30px, 6.4vw, 90px);
+}
+
+.anyx-demo .anyx-login-card {
+  margin-top: 52px;
+  padding: 32px;
+  border-radius: 12px;
+}
+
+.anyx-demo .anyx-login-card h2 {
+  margin-top: 16px;
+  font-size: 34px;
+  font-weight: 650 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.035em !important;
+}
+
+.anyx-demo .anyx-login-card p {
+  margin: 13px 0 22px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.anyx-demo .login-preview-button {
+  min-height: 50px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.anyx-demo .anyx-login-card small {
+  margin-top: 18px;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.anyx-demo .login-role-links {
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.anyx-demo .login-role-links a {
+  min-height: 44px;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.anyx-demo .anyx-login-exit {
+  margin-top: 24px;
+  font-size: 12px;
+}
+
+/* CUSTOMER / ARTIST / ADMIN — unify the three workspace screens. */
+.anyx-demo .workspace-top {
+  padding: 19px 4vw;
+}
+
+.anyx-demo .workspace-brand {
+  font-family: var(--anyx-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.anyx-demo .workspace-brand > span {
+  font-size: 9px;
+  letter-spacing: .075em;
+}
+
+.anyx-demo .workspace-top > div > a:first-child {
+  font-size: 12px;
+}
+
+.anyx-demo .workspace-sidebar {
+  gap: 7px;
+  padding: 30px 18px;
+}
+
+.anyx-demo .workspace-sidebar > span {
+  font-size: 9px;
+}
+
+.anyx-demo .workspace-sidebar > button {
+  min-height: 42px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.anyx-demo .workspace-sidebar > a {
+  padding: 11px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.anyx-demo .workspace-side-note {
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.anyx-demo .workspace-side-note b {
+  font-size: 10px;
+}
+
+.anyx-demo .workspace-side-note p {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.anyx-demo .workspace-content {
+  padding-top: 38px;
+}
+
+.anyx-demo .workspace-heading {
+  align-items: flex-start;
+}
+
+.anyx-demo .workspace-heading h1 {
+  margin-top: 10px;
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
+}
+
+.anyx-demo .workspace-heading p {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.anyx-demo .workspace-notice {
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.anyx-demo .workspace-tabs {
+  gap: 8px;
+  margin: 29px 0 22px;
+}
+
+.anyx-demo .workspace-tabs button {
+  min-height: 42px;
+  padding: 11px 15px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.anyx-demo .workspace-stats {
+  gap: 14px;
+}
+
+.anyx-demo .workspace-stats article {
+  min-height: 132px;
+  padding: 19px;
+  border-radius: 8px;
+}
+
+.anyx-demo .workspace-stats article > span {
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.anyx-demo .workspace-stats article > b {
+  margin-top: 12px;
+  font-family: var(--anyx-font-display);
+  font-size: 36px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.anyx-demo .workspace-stats article > small {
+  margin-top: 9px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.anyx-demo .workspace-section-head {
+  align-items: center;
+  margin: 34px 0 18px;
+}
+
+.anyx-demo .workspace-section-head h2 {
+  margin-top: 9px;
+  font-size: 25px;
+  font-weight: 650 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.03em !important;
+}
+
+.anyx-demo .workspace-section-head > button,
+.anyx-demo .workspace-section-head > a {
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.anyx-demo .workspace-preview-panel {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.anyx-demo .workspace-preview-panel b {
+  font-size: 13px;
+}
+
+.anyx-demo .workspace-preview-panel p {
+  margin: 8px 0 14px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.anyx-demo .workspace-preview-panel button {
+  min-height: 34px;
+  padding: 8px 13px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.anyx-demo .workspace-table {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.anyx-demo .workspace-table-head,
+.anyx-demo .workspace-table-row {
+  gap: 14px;
+  padding: 15px 17px;
+}
+
+.anyx-demo .workspace-table-head {
+  font-size: 9px;
+}
+
+.anyx-demo .workspace-table-row {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.anyx-demo .workspace-table-row > span:first-child {
+  font-weight: 700;
+}
+
+.anyx-demo .status-pill {
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.anyx-demo .artist-task-card {
+  margin-top: 24px;
+  padding: 28px;
+  border-radius: 9px;
+}
+
+.anyx-demo .artist-task-card h2 {
+  margin-top: 20px;
+  font-size: 27px;
+  font-weight: 650 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em !important;
+}
+
+.anyx-demo .artist-task-card > p {
+  margin-top: 13px;
+  font-size: 13px;
+  line-height: 1.78;
+}
+
+.anyx-demo .task-meta {
+  gap: 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+.anyx-demo .task-meta span {
+  gap: 6px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.anyx-demo .task-meta b {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.anyx-demo .task-actions {
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.anyx-demo .task-actions button {
+  min-height: 42px;
+  padding: 11px 17px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.anyx-demo .customer-project-card,
+.anyx-demo .customer-order-card {
+  margin-bottom: 14px;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.anyx-demo .customer-project-card h2 {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 650 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em !important;
+}
+
+.anyx-demo .customer-project-card p {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.anyx-demo .customer-order-card {
+  gap: 14px;
+}
+
+.anyx-demo .customer-order-card > div {
+  gap: 6px;
+}
+
+.anyx-demo .customer-order-card > div b {
+  font-size: 12px;
+}
+
+.anyx-demo .customer-order-card > div span {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.anyx-demo .customer-order-card > a {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* GLOBAL NAV / FOOTER — shared across every ANYX route. */
+.anyx-demo .anyx-dock-links a {
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.anyx-demo .anyx-dock-support {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.anyx-demo .anyx-footer-brand {
+  font-family: var(--anyx-font-display) !important;
+  font-size: 20px;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+
+.anyx-demo .anyx-footer-grid p {
+  font-size: 13px;
+  line-height: 1.78;
+}
+
+.anyx-demo .anyx-footer-grid > div:not(:first-child) {
+  gap: 12px;
+}
+
+.anyx-demo .anyx-footer-grid > div:not(:first-child) > b {
+  font-family: var(--anyx-font-utility);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .075em;
+}
+
+.anyx-demo .anyx-footer-grid a:not(.anyx-footer-brand),
+.anyx-demo .anyx-footer-grid span {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.anyx-demo .anyx-footer-bottom {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .anyx-demo .anyx-page-hero h1 {
+    font-size: clamp(3.4rem, 8.5vw, 6.4rem);
+  }
+
+  .anyx-demo .anyx-services-list article {
+    gap: 14px;
+  }
+
+  .anyx-demo .portfolio-wall-item {
+    min-height: 310px;
+  }
+
+  .anyx-demo .anyx-shop-title {
+    max-width: 62%;
+  }
+
+  .anyx-demo .workspace-stats {
+    gap: 10px;
+  }
+
+  .anyx-demo .workspace-table-head,
+  .anyx-demo .workspace-table-row {
+    grid-template-columns: 1.45fr 1fr .9fr .95fr .7fr;
+    gap: 9px;
+    padding-inline: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .anyx-demo {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .anyx-demo p {
+    line-height: 1.72;
+  }
+
+  .anyx-demo .anyx-ref-hero-copy h1 {
+    font-size: clamp(3.15rem, 15.6vw, 5.25rem);
+    line-height: .99 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .anyx-demo .anyx-ref-hero-tagline {
+    max-width: 335px;
+    margin-top: 19px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .anyx-demo .anyx-showcase-head h2 {
+    font-size: clamp(2.7rem, 12vw, 3.35rem);
+    line-height: 1.04 !important;
+  }
+
+  .anyx-demo .anyx-page-hero {
+    min-height: 475px;
+    padding-bottom: 54px;
+  }
+
+  .anyx-demo .anyx-page-hero h1 {
+    max-width: 100%;
+    margin-top: 19px;
+    font-size: clamp(2.85rem, 13.5vw, 5rem);
+    line-height: .98 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .anyx-demo .anyx-page-hero p {
+    max-width: 300px;
+    margin-top: 21px;
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  .anyx-demo .anyx-services-list article {
+    row-gap: 9px;
+    padding: 27px 0;
+  }
+
+  .anyx-demo .anyx-services-list h2 {
+    font-size: clamp(1.8rem, 8vw, 2.35rem);
+    line-height: 1.06 !important;
+  }
+
+  .anyx-demo .anyx-services-list p {
+    margin-top: 9px;
+    font-size: 13px;
+    line-height: 1.68;
+  }
+
+  .anyx-demo .service-list-meta {
+    column-gap: 9px;
+    row-gap: 8px;
+  }
+
+  .anyx-demo .service-list-meta span {
+    font-size: 10px;
+  }
+
+  .anyx-demo .anyx-service-end h2 {
+    font-size: clamp(2.7rem, 12vw, 4.6rem);
+    line-height: 1.03 !important;
+  }
+
+  .anyx-demo .anyx-portfolio-wall {
+    gap: 7px;
+    padding: 7px;
+  }
+
+  .anyx-demo .portfolio-wall-item {
+    min-height: 270px;
+    padding: 24px;
+  }
+
+  .anyx-demo .portfolio-wall-item h2 {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+    line-height: 1.06 !important;
+  }
+
+  .anyx-demo .about-big-copy {
+    min-height: 245px;
+    padding: 28px;
+    font-size: clamp(3.2rem, 14vw, 4.5rem);
+    line-height: 1.02;
+  }
+
+  .anyx-demo .about-copy {
+    padding: 28px 25px;
+  }
+
+  .anyx-demo .about-copy p {
+    margin: 16px 0 20px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .anyx-demo .anyx-about-values article {
+    min-height: 175px;
+    padding: 24px;
+  }
+
+  .anyx-demo .anyx-about-values h2 {
+    margin-top: 29px;
+    font-size: 1.25rem;
+  }
+
+  .anyx-demo .anyx-about-note {
+    padding: 66px 20px;
+  }
+
+  .anyx-demo .anyx-about-note h2 {
+    font-size: clamp(2.6rem, 11vw, 4.3rem);
+    line-height: 1.04 !important;
+  }
+
+  .anyx-demo .anyx-shop-title {
+    max-width: 100%;
+    margin-top: 52px;
+  }
+
+  .anyx-demo .anyx-shop-title h1 {
+    font-size: clamp(3.1rem, 14vw, 5.15rem);
+    line-height: .98 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .anyx-demo .anyx-shop-title p {
+    margin-top: 19px;
+    max-width: 290px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .anyx-demo .shop-collection-heading h2 {
+    font-size: 1.8rem;
+  }
+
+  .anyx-demo .shop-collection-tiles {
+    gap: 9px;
+  }
+
+  .anyx-demo .shop-collection-tiles button {
+    min-height: 94px;
+    padding: 14px;
+  }
+
+  .anyx-demo .shop-collection-tiles b {
+    font-size: 20px;
+  }
+
+  .anyx-demo .shop-collection-tiles span {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .anyx-demo .anyx-shop-featured-head h2 {
+    font-size: clamp(2.7rem, 11vw, 3.5rem);
+    line-height: 1.04 !important;
+  }
+
+  .anyx-demo .anyx-featured-drop {
+    min-height: 148px;
+    padding: 14px;
+  }
+
+  .anyx-demo .anyx-featured-drop > strong {
+    font-size: clamp(1.3rem, 6.2vw, 1.7rem);
+    line-height: 1.08 !important;
+  }
+
+  .anyx-demo .catalog-head h2 {
+    font-size: 2.4rem;
+    line-height: 1.08 !important;
+  }
+
+  .anyx-demo .anyx-shop-grid {
+    gap: 10px;
+  }
+
+  .anyx-demo .shop-cover {
+    min-height: 170px;
+    padding: 13px;
+  }
+
+  .anyx-demo .shop-cover > b {
+    font-size: clamp(1.25rem, 6vw, 1.65rem);
+    line-height: 1.08;
+  }
+
+  .anyx-demo .shop-card-copy {
+    padding: 12px;
+  }
+
+  .anyx-demo .shop-card-copy h3 {
+    margin: 7px 0 12px;
+    font-size: 15px;
+    line-height: 1.2 !important;
+  }
+
+  .anyx-demo .shop-card-copy > div {
+    gap: 9px;
+  }
+
+  .anyx-demo .shop-card-copy button {
+    min-height: 36px;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  .anyx-demo .anyx-shop-bottom-cta h2 {
+    font-size: clamp(2.8rem, 11.8vw, 4.2rem);
+    line-height: 1.03 !important;
+  }
+
+  .anyx-demo .anyx-product-page {
+    padding-top: 27px;
+  }
+
+  .anyx-demo .anyx-product-layout {
+    gap: 25px;
+    margin-top: 22px;
+  }
+
+  .anyx-demo .anyx-product-stage {
+    min-height: 365px;
+    padding: 22px;
+  }
+
+  .anyx-demo .anyx-product-stage > strong {
+    max-width: 86%;
+    font-size: clamp(2.35rem, 10vw, 3.35rem);
+    line-height: 1.03;
+  }
+
+  .anyx-demo .anyx-product-info h1 {
+    margin-top: 12px;
+    font-size: clamp(2.45rem, 10vw, 3.3rem);
+    line-height: 1.05 !important;
+  }
+
+  .anyx-demo .product-description {
+    margin: 18px 0 20px;
+    font-size: 13px;
+    line-height: 1.76;
+  }
+
+  .anyx-demo .product-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 46px;
+    gap: 8px;
+  }
+
+  .anyx-demo .product-add,
+  .anyx-demo .product-buy {
+    min-width: 0;
+    padding-inline: 9px;
+    font-size: 10px;
+  }
+
+  .anyx-demo .product-assurance {
+    padding: 15px;
+  }
+
+  .anyx-demo .anyx-contact-page {
+    padding: 48px 17px 70px;
+  }
+
+  .anyx-demo .project-head {
+    gap: 20px;
+  }
+
+  .anyx-demo .project-head h1 {
+    font-size: clamp(2.45rem, 11vw, 3.2rem);
+    line-height: 1.06 !important;
+  }
+
+  .anyx-demo .project-head p {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  .anyx-demo .project-form {
+    margin-top: 23px;
+    padding: 17px;
+  }
+
+  .anyx-demo .project-form-main {
+    gap: 16px;
+  }
+
+  .anyx-demo .project-form label {
+    font-size: 11px;
+  }
+
+  .anyx-demo .project-form input,
+  .anyx-demo .project-form select,
+  .anyx-demo .project-form textarea {
+    min-height: 46px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .anyx-demo .project-upload {
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .anyx-demo .project-upload span {
+    font-size: 11px;
+  }
+
+  .anyx-demo .project-steps {
+    gap: 7px;
+  }
+
+  .anyx-demo .project-steps span {
+    font-size: 8px;
+    letter-spacing: .035em;
+  }
+
+  .anyx-demo .anyx-login-intro {
+    min-height: 330px;
+    padding: 43px 27px;
+  }
+
+  .anyx-demo .anyx-login-intro h1 {
+    font-size: clamp(3.5rem, 15vw, 4.7rem);
+    line-height: .99 !important;
+  }
+
+  .anyx-demo .anyx-login-intro p {
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .anyx-demo .anyx-login-panel {
+    padding: 34px 22px 48px;
+  }
+
+  .anyx-demo .anyx-login-card {
+    margin-top: 30px;
+    padding: 22px;
+  }
+
+  .anyx-demo .anyx-login-card h2 {
+    font-size: 29px;
+  }
+
+  .anyx-demo .workspace-content {
+    padding: 25px 15px 55px;
+  }
+
+  .anyx-demo .workspace-heading h1 {
+    font-size: 2.05rem;
+  }
+
+  .anyx-demo .workspace-heading p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .anyx-demo .workspace-notice {
+    min-height: 36px;
+  }
+
+  .anyx-demo .workspace-stats {
+    gap: 8px;
+  }
+
+  .anyx-demo .workspace-stats article {
+    min-height: 116px;
+    padding: 13px;
+  }
+
+  .anyx-demo .workspace-stats article > span {
+    font-size: 8px;
+    letter-spacing: .045em;
+  }
+
+  .anyx-demo .workspace-stats article > b {
+    font-size: 30px;
+  }
+
+  .anyx-demo .workspace-stats article > small {
+    font-size: 9px;
+  }
+
+  .anyx-demo .workspace-section-head {
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .anyx-demo .workspace-section-head h2 {
+    font-size: 21px;
+  }
+
+  .anyx-demo .workspace-section-head > button,
+  .anyx-demo .workspace-section-head > a {
+    flex: 0 0 auto;
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .anyx-demo .workspace-table {
+    overflow-x: auto;
+  }
+
+  .anyx-demo .workspace-table-head,
+  .anyx-demo .workspace-table-row {
+    min-width: 620px;
+  }
+
+  .anyx-demo .artist-task-card {
+    padding: 18px;
+  }
+
+  .anyx-demo .artist-task-card h2 {
+    font-size: 23px;
+  }
+
+  .anyx-demo .artist-task-card > p {
+    font-size: 12px;
+    line-height: 1.72;
+  }
+
+  .anyx-demo .task-meta {
+    gap: 16px;
+  }
+
+  .anyx-demo .task-meta b {
+    font-size: 10px;
+  }
+
+  .anyx-demo .task-actions {
+    flex-wrap: wrap;
+  }
+
+  .anyx-demo .customer-project-card h2 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anyx-demo :is(a, button) {
+    transition-duration: .01ms !important;
+  }
 }
