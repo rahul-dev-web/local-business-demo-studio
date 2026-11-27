@@ -24,6 +24,11 @@ Restaurant, Salon, Gym, Clinic, Coaching, Hotel, Bakery, Retail, Automobile, and
 - `/restaurant`, `/salon`, `/gym`, `/clinic`, `/coaching` — primary industry demos
 - `/hotel`, `/bakery`, `/retail`, `/automobile`, `/real-estate` — additional industry demos
 - `/client/[business]` — personalized client previews
+- `/anyx-studio` — ANYX Studio front-end UI preview (public site, service, work, shop, contact and mock workspace screens)
+
+## ANYX Studio UI preview
+
+The ANYX Studio screens are an isolated add-on under `/anyx-studio`. They use static demo data and local-only interactions. Authentication, order processing, file uploads, WhatsApp actions, Supabase reads/writes and the original backend are intentionally not connected. Existing Local Business Demo routes and styles remain separate.
 
 ## Development
 
