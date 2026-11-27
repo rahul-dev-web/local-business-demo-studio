@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { RoamingRocket } from "@/components/roaming-rocket";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check,
@@ -205,6 +206,19 @@ function ServicesPage() {
   </main>;
 }
 
+function AboutPage() {
+  return <main className="anyx-editorial-page">
+    <PageHero eyebrow="ABOUT ANYX / THE STUDIO" title="CREATIVE WITH" accent="A COMPETITIVE EDGE." text="A gaming-first creative direction for teams, creators and communities who want their visuals to feel intentional, distinctive and ready for the next stage." variant="about-page-hero"/>
+    <section className="anyx-about-story">
+      <div className="anyx-about-story-main"><span>THE STUDIO POINT OF VIEW</span><h2>Not just another<br/><em>graphic drop.</em></h2><p>ANYX is built around the idea that strong creative work should do more than decorate a feed. It should give a team a recognisable voice, make an event easier to follow and help a community feel part of something.</p><Link href={BASE + "/contact"}>Bring us your brief <ArrowUpRight size={16}/></Link></div>
+      <div className="anyx-about-story-art"><Artwork tone="pink" label="IDENTITY / CONCEPT STUDY" name="MAKE IT YOURS"/></div>
+    </section>
+    <section className="anyx-about-values">{[["01","ORIGINALITY","A visual direction that feels considered, not copied from the last trend."],["02","CLARITY","Strong hierarchy so the important message lands before the decoration."],["03","CONSISTENCY","A connected system that works across posts, streams and event screens."]].map(([number,title,description]) => <article key={number}><span>{number}</span><h2>{title}</h2><p>{description}</p></article>)}</section>
+    <section className="anyx-about-process"><div><span>HOW A BRIEF MOVES</span><h2>From first thought<br/>to <em>final frame.</em></h2></div><div className="anyx-about-process-steps">{[["01","Listen","Understand the goal, audience, format and references."],["02","Direct","Set a visual direction, scope and deliverable plan."],["03","Create","Build the creative assets and review the work together."],["04","Deliver","Prepare the approved outputs and handover notes."]].map(([number,title,description]) => <article key={number}><b>{number}</b><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></section>
+    <section className="anyx-about-note"><span>THE CREATIVE FLOOR</span><h2>SMALL DETAILS.<br/><em>LOUD RESULTS.</em></h2><p>Every brief deserves a clear direction, a thoughtful process and visuals made for the moment they need to own.</p></section>
+  </main>;
+}
+
 function PortfolioPage() {
   const [category, setCategory] = useState("All Work");
   const filtered = useMemo(() => category === "All Work" ? projects : projects.filter(project => project.category === category), [category]);
@@ -340,7 +354,7 @@ function WorkspacePage({ mode }: { mode: "customer" | "artist" | "admin" }) {
 }
 
 export default function AnyxStudioPreview() {
-  const pathname = (typeof window !== "undefined" ? window.location.pathname : BASE);
+  const pathname = usePathname() || BASE;
   const parts = pathname.split("/").filter(Boolean).slice(1);
   const route = parts[0] || "home";
   const compactLayout = route === "login" || route === "customer" || route === "artist" || route === "admin";
