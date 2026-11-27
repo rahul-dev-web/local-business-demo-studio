@@ -3369,3 +3369,146 @@
   .anyx-demo .anyx-product-actions { grid-template-columns: 1fr 1fr 38px; }
   .anyx-demo .product-heart { width: 38px; }
 }
+
+
+/* Local reference previews and compact project filtering controls. */
+.anyx-demo .anyx-reference-previews,
+.anyx-demo .workspace-reference-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+.anyx-demo .anyx-reference-previews > div,
+.anyx-demo .workspace-reference-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e4dce9;
+  border-radius: 7px;
+  background: #fff;
+  color: #766a80;
+}
+.anyx-demo .anyx-reference-previews img,
+.anyx-demo .workspace-reference-list img {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.anyx-demo .anyx-reference-previews span,
+.anyx-demo .workspace-reference-list span {
+  min-width: 0;
+  overflow: hidden;
+  color: #605767;
+  font-family: var(--anyx-body);
+  font-size: 9px;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anyx-demo .anyx-reference-previews button,
+.anyx-demo .workspace-reference-list button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #e6dfe9;
+  border-radius: 50%;
+  background: #faf8fc;
+  color: #8767ad;
+}
+.anyx-demo .workspace-table-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #ece7ef;
+  background: #fff;
+}
+.anyx-demo .workspace-table-tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(330px,100%);
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid #e4dfe8;
+  border-radius: 6px;
+  color: #8b7d96;
+}
+.anyx-demo .workspace-table-tools input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #2e2834;
+  font: 10px var(--anyx-body);
+}
+.anyx-demo .workspace-table-tools select {
+  min-height: 36px;
+  max-width: 150px;
+  padding: 0 9px;
+  border: 1px solid #e4dfe8;
+  border-radius: 6px;
+  background: #fff;
+  color: #6d6474;
+  font: 10px var(--anyx-body);
+}
+.anyx-demo .workspace-empty {
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #e5e0e8;
+  border-top: 0;
+  background: #fff;
+  color: #897f90;
+  font-size: 11px;
+  text-align: center;
+}
+.anyx-demo .artist-upload-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin-top: 18px;
+  padding: 0 12px;
+  border: 1px solid #dcd2e8;
+  border-radius: 6px;
+  background: #f7f3fb;
+  color: #7654a3;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.anyx-demo .artist-upload-control input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+@media (max-width:760px) {
+  .anyx-demo .workspace-table-tools {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 10px;
+  }
+  .anyx-demo .workspace-table-tools label,
+  .anyx-demo .workspace-table-tools select {
+    width: 100%;
+    max-width: none;
+  }
+  .anyx-demo .anyx-reference-previews > div,
+  .anyx-demo .workspace-reference-list > div {
+    max-width: 100%;
+  }
+}
