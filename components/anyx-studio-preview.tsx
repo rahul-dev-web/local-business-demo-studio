@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
+import { RoamingRocket } from "@/components/roaming-rocket";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, CheckCircle2,
@@ -184,5 +185,5 @@ export default function AnyxStudioPreview() {
   else if (route === "login") content = <LoginPage/>;
   else if (route === "customer" || route === "artist" || route === "admin") content = <WorkspacePage mode={route}/>;
   else content = <HomePage/>;
-  return <div className="anyx-demo"><div className="anyx-demo-shell">{content}<Footer/></div><Dock pathname={pathname}/></div>;
+  return <div className="anyx-demo"><RoamingRocket/><div className="anyx-demo-shell">{content}<Footer/></div><Dock pathname={pathname}/></div>;
 }

@@ -397,3 +397,101 @@
 .workspace-top{padding:14px 18px}.workspace-layout{grid-template-columns:1fr}.workspace-sidebar{position:relative;display:flex;flex-direction:row;gap:4px;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid #e5e2df}.workspace-sidebar>span,.workspace-sidebar>a,.workspace-side-note{display:none}.workspace-sidebar>button{flex:0 0 auto;padding:9px 11px;font-size:9px}.workspace-content{padding:25px 15px 55px}.workspace-heading{align-items:flex-start;flex-direction:column}.workspace-stats{grid-template-columns:1fr 1fr;gap:8px}.workspace-stats article{padding:13px}.workspace-stats article>b{font-size:30px}.workspace-table{overflow-x:auto}.workspace-table-head,.workspace-table-row{min-width:620px}.workspace-section-head h2{font-size:21px}.artist-task-card{padding:18px}.artist-task-card h2{font-size:24px}.task-meta{gap:18px}.task-actions{flex-wrap:wrap}.customer-order-card{align-items:flex-start;flex-wrap:wrap}.customer-order-card>a{width:100%;margin-left:32px}
 }
 @media(prefers-reduced-motion:reduce){.anyx-showcase-track{animation:none!important}.anyx-demo *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Typography refinement: retain the established scale and spacing of the UI,
+   while replacing the overly condensed display face with a cleaner, stronger
+   system sans stack. No section, button, or component dimensions are changed. */
+.anyx-demo {
+  --anyx-demo-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--anyx-demo-font);
+  letter-spacing: -0.005em;
+}
+.anyx-demo h1,
+.anyx-demo h2,
+.anyx-demo h3,
+.anyx-demo .anyx-ref-hero-copy h1,
+.anyx-demo .anyx-showcase-head h2,
+.anyx-demo .anyx-page-hero h1,
+.anyx-demo .anyx-service-end h2,
+.anyx-demo .anyx-shop-title h1,
+.anyx-demo .anyx-shop-featured-head h2,
+.anyx-demo .anyx-shop-bottom-cta h2,
+.anyx-demo .anyx-product-info h1,
+.anyx-demo .artist-task-card h2,
+.anyx-demo .workspace-heading h1,
+.anyx-demo .workspace-section-head h2,
+.anyx-demo .customer-project-card h2 {
+  font-family: var(--anyx-demo-font) !important;
+  font-weight: 760 !important;
+  letter-spacing: -0.028em !important;
+}
+.anyx-demo .anyx-ref-hero-copy h1 {
+  font-weight: 820 !important;
+  letter-spacing: -0.035em !important;
+}
+.anyx-demo .anyx-showcase-card strong,
+.anyx-demo .anyx-featured-drop > strong,
+.anyx-demo .portfolio-wall-item h2,
+.anyx-demo .shop-cover > b,
+.anyx-demo .anyx-product-stage > strong,
+.anyx-demo .about-big-copy,
+.anyx-demo .shop-hero-art > b,
+.anyx-demo .anyx-footer-brand {
+  font-family: var(--anyx-demo-font) !important;
+  font-weight: 760 !important;
+  letter-spacing: -0.025em !important;
+}
+.anyx-demo button,
+.anyx-demo input,
+.anyx-demo select,
+.anyx-demo textarea,
+.anyx-demo .anyx-ref-primary,
+.anyx-demo .anyx-ref-text-link,
+.anyx-demo .anyx-dock-links a,
+.anyx-demo .anyx-dock-support {
+  font-family: var(--anyx-demo-font);
+}
+.anyx-demo button,
+.anyx-demo .anyx-ref-primary,
+.anyx-demo .anyx-ref-text-link,
+.anyx-demo .anyx-dock-links a,
+.anyx-demo .anyx-dock-support {
+  font-weight: 700;
+}
+
+/* Photoreal 3D rocket cutout. Its nose points upper-right; the flight controller
+   rotates it to follow each new random destination. */
+.anyx-roaming-rocket {
+  position: fixed;
+  z-index: 70;
+  left: calc(100vw - 112px);
+  top: 22vh;
+  display: block;
+  width: 112px;
+  height: 65px;
+  pointer-events: none;
+  user-select: none;
+  background-image: url("/anyx-studio/anyx-roaming-rocket.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: .96;
+  filter: drop-shadow(0 7px 16px rgba(123, 83, 208, .22));
+  transform: translate3d(-50%, -50%, 0);
+  transition:
+    left var(--rocket-travel, 2.9s) cubic-bezier(.22, .67, .22, 1),
+    top var(--rocket-travel, 2.9s) cubic-bezier(.22, .67, .22, 1),
+    transform var(--rocket-travel, 2.9s) cubic-bezier(.22, .67, .22, 1);
+  will-change: left, top, transform;
+}
+@media (max-width: 640px) {
+  .anyx-roaming-rocket {
+    width: 84px;
+    height: 49px;
+    filter: drop-shadow(0 5px 12px rgba(123, 83, 208, .2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anyx-roaming-rocket { transition: none !important; }
+}
