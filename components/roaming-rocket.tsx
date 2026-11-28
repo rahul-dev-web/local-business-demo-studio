@@ -12,7 +12,7 @@ export function RoamingRocket({ enabled = true }: { enabled?: boolean }) {
     if (!rocket || !enabled) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const compactScreen = window.matchMedia("(max-width: 760px)").matches;
+    const compactScreen = window.matchMedia("(max-width: 340px)").matches;
     if (reducedMotion || compactScreen) return;
 
     const width = rocket.offsetWidth || 96;
@@ -36,7 +36,7 @@ export function RoamingRocket({ enabled = true }: { enabled?: boolean }) {
     const move = () => {
       if (stopped || document.visibilityState === "hidden") return;
       const edge = Math.max(28, width * 0.48);
-      const bottomSafeArea = 132;
+      const bottomSafeArea = window.matchMedia("(max-width: 760px)").matches ? 178 : 132;
       const minX = edge;
       const maxX = Math.max(minX, window.innerWidth - edge);
       const minY = Math.max(90, height * 0.8);
