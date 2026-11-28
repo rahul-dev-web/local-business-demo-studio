@@ -27,15 +27,15 @@
   .anyx-contact-page,
   .anyx-workspace
 ) {
-  background: rgba(249, 247, 253, 0.70) !important;
+  background: rgba(249, 247, 253, 0.28) !important;
 }
 
 /* Home page sections. */
 .anyx-demo .anyx-home .anyx-ref-hero {
-  background: rgba(249, 247, 253, 0.70) !important;
+  background: rgba(249, 247, 253, 0.28) !important;
 }
 .anyx-demo .anyx-home :is(.anyx-home-proof, .anyx-home-services, .anyx-home-cta) {
-  background: rgba(249, 247, 253, 0.58) !important;
+  background: rgba(249, 247, 253, 0.22) !important;
 }
 
 /* Services, portfolio, case studies and About pages. */
@@ -47,10 +47,10 @@
   .anyx-about-story,
   .anyx-about-values
 ) {
-  background: rgba(249, 247, 253, 0.58) !important;
+  background: rgba(249, 247, 253, 0.22) !important;
 }
 .anyx-demo .anyx-case-overview {
-  background: rgba(230, 224, 238, 0.80) !important;
+  background: rgba(230, 224, 238, 0.42) !important;
 }
 .anyx-demo .anyx-case-overview article,
 .anyx-demo .anyx-case-output-grid article {
@@ -59,22 +59,22 @@
 
 /* Asset shop and product details. */
 .anyx-demo .anyx-shop-page :is(.anyx-shop-collections, .anyx-shop-catalog) {
-  background: rgba(249, 247, 253, 0.58) !important;
+  background: rgba(249, 247, 253, 0.22) !important;
 }
 
 /* Dark hero surfaces use the same galaxy with a darker veil behind white copy. */
 .anyx-demo :is(.anyx-page-hero, .anyx-case-hero, .anyx-shop-hero, .anyx-about-process, .anyx-featured-work, .anyx-shop-featured) {
-  background-color: rgba(8, 6, 20, 0.78) !important;
+  background-color: rgba(8, 6, 20, 0.42) !important;
   background-image: none !important;
 }
 .anyx-demo .anyx-login-shell {
-  background: rgba(8, 6, 20, 0.78) !important;
+  background: rgba(8, 6, 20, 0.42) !important;
 }
 
 /* Workspaces and contact remain readable; cards and form controls keep their original surfaces. */
 .anyx-demo .anyx-contact-page,
 .anyx-demo .anyx-workspace {
-  background: rgba(249, 247, 253, 0.70) !important;
+  background: rgba(249, 247, 253, 0.28) !important;
 }
 
 /* Keep the wallpaper stable on desktop and avoid fixed-background quirks on narrow screens. */
