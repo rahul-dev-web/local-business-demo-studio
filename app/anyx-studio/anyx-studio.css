@@ -3512,3 +3512,92 @@
     max-width: 100%;
   }
 }
+
+
+/* Mobile home feature card: keep the complete composition inside the viewport. */
+@media (max-width: 760px) {
+  .anyx-demo .anyx-home-visual {
+    width: 100%;
+    min-width: 0;
+    min-height: 292px;
+    padding: 13px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .anyx-demo .anyx-home-visual-top,
+  .anyx-demo .anyx-home-visual-foot {
+    min-width: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    font-size: 6px;
+    letter-spacing: .08em;
+  }
+  .anyx-demo .anyx-home-visual-top > span,
+  .anyx-demo .anyx-home-visual-foot > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .anyx-demo .anyx-home-visual-top > span:last-child,
+  .anyx-demo .anyx-home-visual-foot > span:last-child {
+    text-align: right;
+  }
+  .anyx-demo .anyx-home-visual-main {
+    inset: 54px 12px 43px;
+    min-width: 0;
+    border-radius: 10px;
+  }
+  .anyx-demo .anyx-home-visual-main .anyx-artwork {
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .anyx-demo .anyx-home-visual-main .anyx-artwork > strong {
+    max-width: calc(100% - 26px);
+    font-size: clamp(1.45rem, 7vw, 2.15rem);
+    line-height: .98;
+    overflow-wrap: anywhere;
+  }
+  .anyx-demo .anyx-home-visual-main .anyx-artwork > small {
+    max-width: calc(100% - 24px);
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+  .anyx-demo .anyx-home-floating-card {
+    z-index: 4;
+    max-width: 106px;
+    min-width: 0;
+    gap: 5px;
+    padding: 8px 9px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+  }
+  .anyx-demo .anyx-home-floating-card span { font-size: 6px; letter-spacing: .06em; }
+  .anyx-demo .anyx-home-floating-card b { font-size: 8px; line-height: 1.12; }
+  .anyx-demo .anyx-home-floating-card i { top: 8px; right: 8px; width: 5px; height: 5px; }
+  .anyx-demo .float-card-one { top: 65px; right: 8px; }
+  .anyx-demo .float-card-two { bottom: 51px; left: 8px; }
+  .anyx-demo .anyx-home-visual-foot { right: 13px; bottom: 13px; left: 13px; }
+  .anyx-demo .anyx-home-hero-grid,
+  .anyx-demo .anyx-ref-hero-copy,
+  .anyx-demo .anyx-home-visual { min-width: 0; }
+  .anyx-demo .anyx-roaming-rocket {
+    display: block !important;
+    z-index: 80;
+    width: 54px;
+    height: 32px;
+    opacity: .98;
+    filter: drop-shadow(0 4px 10px rgba(75, 46, 125, .38));
+  }
+}
+@media (max-width: 420px) {
+  .anyx-demo .anyx-home-visual { min-height: 276px; }
+  .anyx-demo .anyx-home-visual-top > span:last-child { display: none; }
+  .anyx-demo .anyx-home-visual-foot > span:last-child { max-width: 45%; }
+  .anyx-demo .anyx-home-floating-card { max-width: 96px; padding: 7px 8px; }
+  .anyx-demo .float-card-one { top: 62px; right: 7px; }
+  .anyx-demo .float-card-two { bottom: 48px; left: 7px; }
+}
+@media (max-width: 340px) {
+  .anyx-demo .anyx-roaming-rocket { display: none !important; }
+}
