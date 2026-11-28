@@ -88,3 +88,152 @@
     background-attachment: scroll;
   }
 }
+
+
+/* Galaxy-aware typography: stronger foreground contrast on translucent light surfaces. */
+.anyx-demo {
+  color: #211a2d;
+  --anyx-ink: #211a2d;
+  --anyx-ink-soft: #393047;
+  --anyx-muted: #51475f;
+  --anyx-accent-ink: #59368a;
+  --anyx-mono-ink: #554765;
+}
+
+/* Light glass sections: replace low-contrast grey copy with deep ink. */
+.anyx-demo :is(
+  .anyx-ref-hero,
+  .anyx-home-proof,
+  .anyx-home-reel,
+  .anyx-home-services,
+  .anyx-home-cta,
+  .anyx-services-explorer,
+  .anyx-portfolio-intro,
+  .anyx-portfolio-gallery,
+  .anyx-portfolio-note,
+  .anyx-about-story,
+  .anyx-about-values,
+  .anyx-about-note,
+  .anyx-shop-collections,
+  .anyx-shop-catalog,
+  .anyx-contact-page,
+  .anyx-workspace,
+  .anyx-case-overview
+) {
+  color: var(--anyx-ink);
+}
+.anyx-demo :is(
+  .anyx-ref-hero-copy h1,
+  .anyx-showcase-head h2,
+  .anyx-home-services h2,
+  .anyx-home-cta h2,
+  .anyx-services-explorer h1,
+  .anyx-portfolio-intro h1,
+  .anyx-portfolio-note h2,
+  .anyx-about-story h1,
+  .anyx-about-values h2,
+  .anyx-about-note h2,
+  .anyx-contact-page h1,
+  .anyx-workspace h1,
+  .anyx-workspace h2,
+  .anyx-case-overview h2
+) {
+  color: #21172f;
+  text-shadow: 0 1px 0 rgba(255,255,255,.42);
+}
+.anyx-demo :is(
+  .anyx-ref-hero-tagline,
+  .anyx-showcase-head p,
+  .anyx-home-services p,
+  .anyx-home-cta p,
+  .anyx-services-explorer p,
+  .anyx-portfolio-intro p,
+  .anyx-portfolio-note p,
+  .anyx-about-story p,
+  .anyx-about-values p,
+  .anyx-about-note p,
+  .anyx-contact-page p,
+  .anyx-workspace p,
+  .anyx-case-overview p
+) {
+  color: #40364c;
+}
+.anyx-demo :is(
+  .anyx-ref-hero-copy .anyx-ref-kicker,
+  .anyx-home-capabilities,
+  .anyx-hero-index,
+  .anyx-home-visual-top,
+  .anyx-home-visual-foot,
+  .anyx-showcase-head > span,
+  .section-label,
+  .anyx-mini-label,
+  .anyx-breadcrumb
+) {
+  color: #59466f;
+}
+.anyx-demo :is(
+  .anyx-home-capabilities i,
+  .anyx-ref-hero-copy h1 span,
+  .anyx-showcase-head h2 em,
+  .section-label,
+  .anyx-mini-label
+) {
+  color: #68419b;
+}
+
+/* Text on the dark translucent hero bands must stay bright. */
+.anyx-demo :is(
+  .anyx-page-hero,
+  .anyx-case-hero,
+  .anyx-shop-hero,
+  .anyx-about-process,
+  .anyx-featured-work,
+  .anyx-shop-featured,
+  .anyx-login-shell
+) {
+  color: #fff;
+}
+.anyx-demo :is(
+  .anyx-page-hero,
+  .anyx-case-hero,
+  .anyx-shop-hero,
+  .anyx-about-process,
+  .anyx-featured-work,
+  .anyx-shop-featured,
+  .anyx-login-shell
+) :is(h1,h2,h3,p,span,small,label) {
+  text-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.anyx-demo :is(.anyx-page-hero,.anyx-case-hero,.anyx-shop-hero) :is(h1,h2,h3) {
+  color: #fff;
+}
+.anyx-demo :is(.anyx-page-hero,.anyx-case-hero,.anyx-shop-hero) p {
+  color: #eee8f7;
+}
+
+/* Labels, metadata and helper copy on the light galaxy must not fade into the wallpaper. */
+.anyx-demo :is(
+  .anyx-home-visual-top,
+  .anyx-home-visual-foot,
+  .anyx-project-steps,
+  .anyx-form-step-heading p,
+  .project-head p,
+  .anyx-request-summary span,
+  .workspace-heading p,
+  .workspace-sidebar > span,
+  .workspace-table-head,
+  .workspace-table-row,
+  .workspace-demo-note,
+  .anyx-footer-bottom
+) {
+  color: #51475f;
+}
+.anyx-demo :is(a,button):focus-visible {
+  outline: 3px solid #7650aa;
+  outline-offset: 3px;
+}
+
+/* Preserve the high-contrast artwork and product-card palettes. */
+.anyx-demo :is(.anyx-artwork,.anyx-showcase-card,.anyx-featured-drop,.shop-cover,.anyx-product-stage,.portfolio-wall-item) {
+  color: #fff;
+}
