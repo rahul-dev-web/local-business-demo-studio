@@ -65,7 +65,6 @@
   background:
     radial-gradient(ellipse at 17% 61%, rgba(25, 53, 95, .18), transparent 34%),
     radial-gradient(ellipse at 82% 29%, rgba(68, 43, 99, .14), transparent 34%);
-  filter: blur(26px);
 }
 
 /* The welcome stays printed on one large glass-faced poster until impact. */
@@ -295,7 +294,6 @@
   transform-origin: var(--fragment-origin);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  will-change: transform, opacity;
 }
 .anyx-launch-intro.is-shattering .anyx-intro-scene { opacity: 0; transition-duration: .78s; }
 .anyx-launch-intro.is-shattering .anyx-intro-impact { opacity: 0; }
@@ -309,6 +307,7 @@
   opacity: 1;
 }
 .anyx-launch-intro.is-shattering .anyx-intro-shard {
+  will-change: transform, opacity;
   animation: anyx-glass-shard-fall 1.38s cubic-bezier(.16,.78,.25,1) var(--fragment-delay) both;
 }
 
