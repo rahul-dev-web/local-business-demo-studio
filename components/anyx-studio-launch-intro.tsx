@@ -316,6 +316,29 @@ function makePosterTexture(): Promise<string | null> {
   });
 }
 
+function IntroArtwork() {
+  return (
+    <>
+      <div className="anyx-intro-stars anyx-intro-stars-back" />
+      <div className="anyx-intro-stars anyx-intro-stars-front" />
+      <div className="anyx-intro-nebula" />
+      <div className="anyx-intro-poster">
+        <div className="anyx-intro-poster-frame" />
+        <div className="anyx-intro-poster-glare" />
+        <div className="anyx-intro-welcome">
+          <span className="anyx-intro-eyebrow">A NEW CREATIVE UNIVERSE</span>
+          <h1>
+            WELCOME TO THE
+            <strong>ANYX <em>STUDIO</em></strong>
+          </h1>
+          <span className="anyx-intro-subline">GAMING · DESIGN · MOTION</span>
+        </div>
+        <span className="anyx-intro-poster-index">ANYX / CREATIVE DIVISION — 001</span>
+      </div>
+    </>
+  );
+}
+
 type AnyxLaunchIntroProps = {
   onComplete: () => void;
 };
