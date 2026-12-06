@@ -5,6 +5,12 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 type Point = { x: number; y: number };
 type Fragment = {
   clip: string;
+  left: string;
+  top: string;
+  width: string;
+  height: string;
+  backgroundX: string;
+  backgroundY: string;
   tx: string;
   ty: string;
   rotation: string;
@@ -95,6 +101,12 @@ function buildFracture() {
 
     if (polygon.length < 3 || polygonArea(polygon) < 650) return;
 
+    const minX = Math.min(...polygon.map(point => point.x));
+    const maxX = Math.max(...polygon.map(point => point.x));
+    const minY = Math.min(...polygon.map(point => point.y));
+    const maxY = Math.max(...polygon.map(point => point.y));
+    const spanX = Math.max(1, maxX - minX);
+    const spanY = Math.max(1, maxY - minY);
     const center = polygon.reduce((sum, point) => ({
       x: sum.x + point.x / polygon.length,
       y: sum.y + point.y / polygon.length
@@ -108,15 +120,23 @@ function buildFracture() {
     const ty = (dy / distance) * (70 + random() * 75) + 62 + random() * 90;
     const rotation = (random() - 0.5) * 48;
     const delay = random() * 0.035;
-    const clip = polygon.map(point => `${(point.x / 10).toFixed(2)}% ${(point.y / 10).toFixed(2)}%`).join(", ");
+    const clip = polygon.map(point =>
+      `${(((point.x - minX) / spanX) * 100).toFixed(2)}% ${(((point.y - minY) / spanY) * 100).toFixed(2)}%`
+    ).join(", ");
 
     fragments.push({
       clip,
+      left: `${(minX / 10).toFixed(2)}vw`,
+      top: `${(minY / 10).toFixed(2)}vh`,
+      width: `${(spanX / 10).toFixed(2)}vw`,
+      height: `${(spanY / 10).toFixed(2)}vh`,
+      backgroundX: `-${(minX / 10).toFixed(2)}vw`,
+      backgroundY: `-${(minY / 10).toFixed(2)}vh`,
       tx: `${(tx / 10).toFixed(2)}vw`,
       ty: `${(ty / 10).toFixed(2)}vh`,
       rotation: `${rotation.toFixed(2)}deg`,
       delay: `${delay.toFixed(3)}s`,
-      origin: `${(center.x / 10).toFixed(2)}% ${(center.y / 10).toFixed(2)}%`
+      origin: `${(((center.x - minX) / spanX) * 100).toFixed(2)}% ${(((center.y - minY) / spanY) * 100).toFixed(2)}%`
     });
 
     polygon.forEach((point, index) => {
@@ -398,6 +418,12 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
               backgroundImage: posterTexture ? `url("${posterTexture}")` : "none",
               clipPath: `polygon(${fragment.clip})`,
               WebkitClipPath: `polygon(${fragment.clip})`,
+              "--fragment-left": fragment.left,
+              "--fragment-top": fragment.top,
+              "--fragment-width": fragment.width,
+              "--fragment-height": fragment.height,
+              "--fragment-background-x": fragment.backgroundX,
+              "--fragment-background-y": fragment.backgroundY,
               "--fragment-x": fragment.tx,
               "--fragment-y": fragment.ty,
               "--fragment-rotation": fragment.rotation,
