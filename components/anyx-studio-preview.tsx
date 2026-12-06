@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useMemo, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { RoamingRocket } from "@/components/roaming-rocket";
+import AnyxLaunchIntro from "@/components/anyx-studio-launch-intro";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check,
   CheckCircle2, ChevronLeft, ChevronRight, CirclePlay, Eye, Filter, Home, Images,
@@ -55,7 +56,7 @@ function Artwork({ tone, label, name }: { tone: string; label: string; name: str
   </div>;
 }
 
-function SiteNavigation({ pathname, motionEnabled, onToggleMotion }: { pathname: string; motionEnabled: boolean; onToggleMotion: () => void }) {
+function SiteNavigation({ pathname, motionEnabled, onToggleMotion, showMotionToggle = true }: { pathname: string; motionEnabled: boolean; onToggleMotion: () => void; showMotionToggle?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
     [BASE, "Home", Home],
@@ -71,7 +72,7 @@ function SiteNavigation({ pathname, motionEnabled, onToggleMotion }: { pathname:
         {links.map(([href, label]) => <Link key={href} href={href} className={pathname === href || (href !== BASE && pathname.startsWith(href + "/")) ? "is-active" : ""}>{label}</Link>)}
       </nav>
       <div className="anyx-nav-actions">
-        <button type="button" className="anyx-motion-toggle" onClick={onToggleMotion} aria-pressed={motionEnabled} title="Toggle decorative motion"><span className={motionEnabled ? "motion-dot is-on" : "motion-dot"}/>{motionEnabled ? "Motion on" : "Motion off"}</button>
+        {showMotionToggle && <button type="button" className="anyx-motion-toggle" onClick={onToggleMotion} aria-pressed={motionEnabled} title="Toggle decorative motion"><span className={motionEnabled ? "motion-dot is-on" : "motion-dot"}/>{motionEnabled ? "Motion on" : "Motion off"}</button>}
         <Link href={BASE + "/login"} className="anyx-nav-login">Workspace <ArrowUpRight size={14}/></Link>
         <Link href={BASE + "/contact"} className="anyx-nav-cta">Start a project <ArrowUpRight size={15}/></Link>
       </div>
@@ -91,7 +92,7 @@ function SiteNavigation({ pathname, motionEnabled, onToggleMotion }: { pathname:
         <Link href={BASE + "/contact"} onClick={() => setMenuOpen(false)}><MessageCircle size={17}/> Start a project</Link>
         <Link href={BASE + "/login"} onClick={() => setMenuOpen(false)}><UserRound size={17}/> Workspace login</Link>
       </div>
-      <button type="button" className="anyx-mobile-motion" onClick={onToggleMotion}><span className={motionEnabled ? "motion-dot is-on" : "motion-dot"}/>{motionEnabled ? "Turn decorative motion off" : "Turn decorative motion on"}</button>
+      {showMotionToggle && <button type="button" className="anyx-mobile-motion" onClick={onToggleMotion}><span className={motionEnabled ? "motion-dot is-on" : "motion-dot"}/>{motionEnabled ? "Turn decorative motion off" : "Turn decorative motion on"}</button>}
     </div>}
   </>;
 }
@@ -396,6 +397,8 @@ export default function AnyxStudioPreview() {
   const route = parts[0] || "home";
   const compactLayout = route === "login" || route === "customer" || route === "artist" || route === "admin";
   const [motionEnabled, setMotionEnabled] = useState(true);
+  const [introVisible, setIntroVisible] = useState(true);
+  const showIntro = route === "home" && introVisible;
   let content: React.ReactNode;
   if (route === "services") content = <ServicesPage/>;
   else if (route === "portfolio" && parts[1]) content = <PortfolioCaseStudyPage slug={parts[1]}/>;
@@ -408,5 +411,5 @@ export default function AnyxStudioPreview() {
   else if (route === "customer" || route === "artist" || route === "admin") content = <WorkspacePage mode={route}/>;
   else content = <HomePage/>;
 
-  return <div className="anyx-demo"><RoamingRocket enabled={motionEnabled}/>{!compactLayout && <SiteNavigation pathname={pathname} motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)}/>}<div className="anyx-demo-shell">{content}{!compactLayout && <Footer/>}</div></div>;
+  return <div className="anyx-demo"><RoamingRocket enabled={motionEnabled && route !== "home"}/>{!compactLayout && <SiteNavigation pathname={pathname} motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} showMotionToggle={route !== "home"}/>}<div className="anyx-demo-shell">{content}{!compactLayout && <Footer/>}</div>{showIntro && <AnyxLaunchIntro onComplete={() => setIntroVisible(false)}/>}</div>;
 }
