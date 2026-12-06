@@ -219,7 +219,10 @@
 }
 .anyx-launch-intro.is-shattering .anyx-intro-shards { opacity: 1; }
 .anyx-launch-intro.is-shattering .anyx-intro-shard {
-  animation: anyx-glass-shard-fall 1.2s cubic-bezier(.52,.02,.78,.34) forwards;
+  animation-name: anyx-glass-shard-fall;
+  animation-duration: 1.2s;
+  animation-timing-function: cubic-bezier(.52,.02,.78,.34);
+  animation-fill-mode: forwards;
 }
 .anyx-launch-intro.is-shattering .anyx-intro-glass-cracks { opacity: 0; transition: opacity .18s ease; }
 .anyx-intro-shard.shard-top-left { clip-path: polygon(0 0, 33% 0, 50% 50%); --shard-x: -14vw; --shard-y: -19vh; --shard-r: -18deg; animation-delay: 0s; }
