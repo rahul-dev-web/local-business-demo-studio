@@ -6,7 +6,7 @@
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  background: #020309;
+  background: transparent;
   font-family: var(--font-anyx-display, "Space Grotesk", Arial, sans-serif);
 }
 .anyx-launch-intro *,
@@ -22,7 +22,7 @@
     radial-gradient(ellipse at 50% 48%, rgba(37, 42, 67, .19), transparent 43%),
     radial-gradient(ellipse at 14% 80%, rgba(17, 36, 66, .13), transparent 32%),
     #020309;
-  transition: opacity .16s ease-out;
+  transition: opacity .72s cubic-bezier(.18,.72,.23,1);
   will-change: opacity;
 }
 .anyx-intro-scene::after {
@@ -297,15 +297,28 @@
   -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
 }
-.anyx-launch-intro.is-shattering .anyx-intro-scene { opacity: 0; }
+.anyx-launch-intro.is-shattering .anyx-intro-scene { opacity: 0; transition-duration: .78s; }
 .anyx-launch-intro.is-shattering .anyx-intro-impact { opacity: 0; }
-.anyx-launch-intro.is-shattering .anyx-intro-glass-cracks { opacity: 0; }
+.anyx-launch-intro.is-shattering .anyx-intro-glass-cracks {
+  animation: none;
+  opacity: 0;
+  transition: opacity .2s ease-out;
+}
 .anyx-launch-intro.is-shattering .anyx-intro-shards {
   visibility: visible;
   opacity: 1;
 }
 .anyx-launch-intro.is-shattering .anyx-intro-shard {
-  animation: anyx-glass-shard-fall 1.24s cubic-bezier(.22,.61,.36,1) var(--fragment-delay) both;
+  animation: anyx-glass-shard-fall 1.38s cubic-bezier(.16,.78,.25,1) var(--fragment-delay) both;
+}
+
+.anyx-demo-shell.is-intro-revealing {
+  animation: anyx-home-reveal 1.42s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes anyx-home-reveal {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.992); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes anyx-stars-drift {
