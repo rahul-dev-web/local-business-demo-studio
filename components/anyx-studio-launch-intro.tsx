@@ -63,19 +63,19 @@ function buildFracture() {
   const seeds: Point[] = [];
 
   // Fewer, larger cells preserve irregular glass geometry without overloading mobile GPUs.
-  for (let index = 0; index < 13; index += 1) {
-    const angle = (Math.PI * 2 * index) / 13 + (random() - 0.5) * 0.18;
+  for (let index = 0; index < 9; index += 1) {
+    const angle = (Math.PI * 2 * index) / 9 + (random() - 0.5) * 0.18;
     const radius = 48 + random() * 185;
     seeds.push({
       x: impact.x + Math.cos(angle) * radius,
       y: impact.y + Math.sin(angle) * radius * 0.92
     });
   }
-  for (let index = 0; index < 7; index += 1) {
+  for (let index = 0; index < 4; index += 1) {
     seeds.push({ x: -80 + random() * 1160, y: -80 + random() * 1160 });
   }
-  for (let index = 0; index < 4; index += 1) {
-    const angle = (Math.PI * 2 * index) / 4 + (random() - 0.5) * 0.2;
+  for (let index = 0; index < 3; index += 1) {
+    const angle = (Math.PI * 2 * index) / 3 + (random() - 0.5) * 0.2;
     const radius = 390 + random() * 180;
     seeds.push({
       x: impact.x + Math.cos(angle) * radius,
@@ -212,7 +212,7 @@ function makePosterTexture(): Promise<string | null> {
   return new Promise(resolve => {
     const width = Math.max(1, window.innerWidth);
     const height = Math.max(1, window.innerHeight);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.35);
+    const pixelRatio = Math.max(0.65, Math.min(window.devicePixelRatio || 1, 1, 1600 / width, 1200 / height));
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
