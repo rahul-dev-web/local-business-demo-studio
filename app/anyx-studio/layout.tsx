@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import "./anyx-studio.css";
 import "./space-background.css";
+import "./launch-intro.css";
 
 const bodyFont = Manrope({
   subsets: ["latin"],
