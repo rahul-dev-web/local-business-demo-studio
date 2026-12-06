@@ -119,7 +119,7 @@ function buildFracture() {
     const tx = (dx / distance) * push + (random() - 0.5) * 42;
     const ty = (dy / distance) * (70 + random() * 75) + 62 + random() * 90;
     const rotation = (random() - 0.5) * 48;
-    const delay = random() * 0.035;
+    const delay = random() * 0.085;
     const clip = polygon.map(point =>
       `${(((point.x - minX) / spanX) * 100).toFixed(2)}% ${(((point.y - minY) / spanY) * 100).toFixed(2)}%`
     ).join(", ");
@@ -340,18 +340,21 @@ function IntroArtwork() {
 }
 
 type AnyxLaunchIntroProps = {
+  onReveal: () => void;
   onComplete: () => void;
 };
 
-export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
+export default function AnyxLaunchIntro({ onReveal, onComplete }: AnyxLaunchIntroProps) {
   const [shattering, setShattering] = useState(false);
   const [posterTexture, setPosterTexture] = useState<string | null>(null);
   const onCompleteRef = useRef(onComplete);
+  const onRevealRef = useRef(onReveal);
   const fracture = useMemo(() => buildFracture(), []);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
-  }, [onComplete]);
+    onRevealRef.current = onReveal;
+  }, [onComplete, onReveal]);
 
   useEffect(() => {
     let active = true;
@@ -393,8 +396,11 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
 
-    const shatterTimer = window.setTimeout(() => setShattering(true), 4750);
-    const finishTimer = window.setTimeout(() => onCompleteRef.current(), 6150);
+    const shatterTimer = window.setTimeout(() => {
+      setShattering(true);
+      onRevealRef.current();
+    }, 4600);
+    const finishTimer = window.setTimeout(() => onCompleteRef.current(), 6250);
 
     return () => {
       window.clearTimeout(shatterTimer);
