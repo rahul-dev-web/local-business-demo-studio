@@ -225,8 +225,8 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
 
-    const shatterTimer = window.setTimeout(() => setShattering(true), 4550);
-    const finishTimer = window.setTimeout(() => onCompleteRef.current(), 5900);
+    const shatterTimer = window.setTimeout(() => setShattering(true), 4800);
+    const finishTimer = window.setTimeout(() => onCompleteRef.current(), 6250);
 
     return () => {
       window.clearTimeout(shatterTimer);
@@ -260,7 +260,7 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
           </defs>
           <g className="anyx-crack-shadow">
             {[...fracture.crackSegments, ...fracture.radialCracks].map((path, index) =>
-              <path d={path} key={`shadow-${index}`} pathLength="1" />
+              <path d={path} key={`shadow-${index}`} pathLength={1} />
             )}
           </g>
           <g className="anyx-crack-highlight">
