@@ -398,6 +398,7 @@ export default function AnyxStudioPreview() {
   const compactLayout = route === "login" || route === "customer" || route === "artist" || route === "admin";
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [introVisible, setIntroVisible] = useState(true);
+  const [introRevealing, setIntroRevealing] = useState(false);
   const showIntro = route === "home" && introVisible;
   let content: React.ReactNode;
   if (route === "services") content = <ServicesPage/>;
@@ -411,5 +412,5 @@ export default function AnyxStudioPreview() {
   else if (route === "customer" || route === "artist" || route === "admin") content = <WorkspacePage mode={route}/>;
   else content = <HomePage/>;
 
-  return <div className="anyx-demo"><RoamingRocket enabled={motionEnabled && route !== "home"}/>{!compactLayout && <SiteNavigation pathname={pathname} motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} showMotionToggle={route !== "home"}/>}<div className="anyx-demo-shell">{content}{!compactLayout && <Footer/>}</div>{showIntro && <AnyxLaunchIntro onComplete={() => setIntroVisible(false)}/>}</div>;
+  return <div className="anyx-demo"><RoamingRocket enabled={motionEnabled && route !== "home"}/>{!compactLayout && <SiteNavigation pathname={pathname} motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} showMotionToggle={route !== "home"}/>}<div className={"anyx-demo-shell" + (introRevealing ? " is-intro-revealing" : "")}>{content}{!compactLayout && <Footer/>}</div>{showIntro && <AnyxLaunchIntro onReveal={() => setIntroRevealing(true)} onComplete={() => setIntroVisible(false)}/>}</div>;
 }
