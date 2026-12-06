@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 
 type Point = { x: number; y: number };
 type Fragment = {
-  points: Point[];
   clip: string;
   tx: string;
   ty: string;
@@ -32,9 +31,8 @@ function clipHalfPlane(poly: Point[], nx: number, ny: number, limit: number): Po
     const insideA = da <= 0.00001;
     const insideB = db <= 0.00001;
 
-    if (insideA && insideB) {
-      output.push(b);
-    } else if (insideA && !insideB) {
+    if (insideA && insideB) output.push(b);
+    else if (insideA && !insideB) {
       const t = da / (da - db);
       output.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
     } else if (!insideA && insideB) {
@@ -58,23 +56,21 @@ function buildFracture() {
   const impact = { x: 500, y: 485 };
   const seeds: Point[] = [];
 
-  // Tight, irregular impact zone creates small glass splinters around the strike.
-  for (let index = 0; index < 21; index += 1) {
-    const angle = random() * Math.PI * 2;
-    const radius = 42 + random() * 205;
+  // Fewer, larger cells preserve irregular glass geometry without overloading mobile GPUs.
+  for (let index = 0; index < 13; index += 1) {
+    const angle = (Math.PI * 2 * index) / 13 + (random() - 0.5) * 0.18;
+    const radius = 48 + random() * 185;
     seeds.push({
       x: impact.x + Math.cos(angle) * radius,
       y: impact.y + Math.sin(angle) * radius * 0.92
     });
   }
-
-  // Larger, uneven fractures toward the outer edge of the glass sheet.
-  for (let index = 0; index < 19; index += 1) {
-    seeds.push({ x: -90 + random() * 1180, y: -90 + random() * 1180 });
+  for (let index = 0; index < 7; index += 1) {
+    seeds.push({ x: -80 + random() * 1160, y: -80 + random() * 1160 });
   }
-  for (let index = 0; index < 6; index += 1) {
-    const angle = random() * Math.PI * 2;
-    const radius = 360 + random() * 300;
+  for (let index = 0; index < 4; index += 1) {
+    const angle = (Math.PI * 2 * index) / 4 + (random() - 0.5) * 0.2;
+    const radius = 390 + random() * 180;
     seeds.push({
       x: impact.x + Math.cos(angle) * radius,
       y: impact.y + Math.sin(angle) * radius
@@ -97,7 +93,7 @@ function buildFracture() {
       polygon = clipHalfPlane(polygon, nx, ny, limit);
     });
 
-    if (polygon.length < 3 || polygonArea(polygon) < 420) return;
+    if (polygon.length < 3 || polygonArea(polygon) < 650) return;
 
     const center = polygon.reduce((sum, point) => ({
       x: sum.x + point.x / polygon.length,
@@ -107,15 +103,14 @@ function buildFracture() {
     const dx = center.x - impact.x;
     const dy = center.y - impact.y;
     const distance = Math.max(1, Math.hypot(dx, dy));
-    const push = 135 + random() * 200;
-    const tx = (dx / distance) * push + (random() - 0.5) * 65;
-    const ty = (dy / distance) * (80 + random() * 110) + 75 + random() * 125;
-    const rotation = (random() - 0.5) * 66;
-    const delay = random() * 0.2;
+    const push = 135 + random() * 145;
+    const tx = (dx / distance) * push + (random() - 0.5) * 42;
+    const ty = (dy / distance) * (70 + random() * 75) + 62 + random() * 90;
+    const rotation = (random() - 0.5) * 48;
+    const delay = random() * 0.035;
     const clip = polygon.map(point => `${(point.x / 10).toFixed(2)}% ${(point.y / 10).toFixed(2)}%`).join(", ");
 
     fragments.push({
-      points: polygon,
       clip,
       tx: `${(tx / 10).toFixed(2)}vw`,
       ty: `${(ty / 10).toFixed(2)}vh`,
@@ -139,16 +134,14 @@ function buildFracture() {
     });
   });
 
-  // Fine radial stress fractures and short branches around the impact point.
   const radialCracks: string[] = [];
-  for (let index = 0; index < 15; index += 1) {
-    const angle = (Math.PI * 2 * index) / 15 + (random() - 0.5) * 0.12;
-    const edgeDistance = 630 + random() * 160;
-    const steps = 5;
+  for (let index = 0; index < 11; index += 1) {
+    const angle = (Math.PI * 2 * index) / 11 + (random() - 0.5) * 0.1;
+    const edgeDistance = 610 + random() * 150;
     const points: Point[] = [];
-    for (let step = 0; step <= steps; step += 1) {
-      const progress = step / steps;
-      const bend = step === 0 ? 0 : (random() - 0.5) * 26;
+    for (let step = 0; step <= 4; step += 1) {
+      const progress = step / 4;
+      const bend = step === 0 ? 0 : (random() - 0.5) * 21;
       const radius = edgeDistance * progress;
       points.push({
         x: impact.x + Math.cos(angle) * radius + Math.cos(angle + Math.PI / 2) * bend,
@@ -161,11 +154,11 @@ function buildFracture() {
 
     if (index % 2 === 0) {
       const branchPoint = points[2 + Math.floor(random() * 2)];
-      const branchAngle = angle + (random() > 0.5 ? 1 : -1) * (0.48 + random() * 0.55);
-      const branchLength = 95 + random() * 145;
+      const branchAngle = angle + (random() > 0.5 ? 1 : -1) * (0.5 + random() * 0.42);
+      const branchLength = 85 + random() * 125;
       const branchMid = {
-        x: branchPoint.x + Math.cos(branchAngle) * branchLength * 0.55 + (random() - 0.5) * 18,
-        y: branchPoint.y + Math.sin(branchAngle) * branchLength * 0.55 + (random() - 0.5) * 18
+        x: branchPoint.x + Math.cos(branchAngle) * branchLength * 0.55,
+        y: branchPoint.y + Math.sin(branchAngle) * branchLength * 0.55
       };
       const branchEnd = {
         x: branchPoint.x + Math.cos(branchAngle) * branchLength,
@@ -178,27 +171,129 @@ function buildFracture() {
   return { fragments, crackSegments: [...crackSegments.values()], radialCracks };
 }
 
-function IntroArtwork() {
-  return (
-    <>
-      <div className="anyx-intro-stars anyx-intro-stars-back" />
-      <div className="anyx-intro-stars anyx-intro-stars-front" />
-      <div className="anyx-intro-nebula" />
-      <div className="anyx-intro-poster">
-        <div className="anyx-intro-poster-frame" />
-        <div className="anyx-intro-poster-glare" />
-        <div className="anyx-intro-welcome">
-          <span className="anyx-intro-eyebrow">A NEW CREATIVE UNIVERSE</span>
-          <h1>
-            WELCOME TO THE
-            <strong>ANYX <em>STUDIO</em></strong>
-          </h1>
-          <span className="anyx-intro-subline">GAMING · DESIGN · MOTION</span>
-        </div>
-        <span className="anyx-intro-poster-index">ANYX / CREATIVE DIVISION — 001</span>
-      </div>
-    </>
-  );
+function drawTrackedText(
+  context: CanvasRenderingContext2D,
+  text: string,
+  centerX: number,
+  y: number,
+  tracking: number
+) {
+  const characters = Array.from(text);
+  const widths = characters.map(character => context.measureText(character).width);
+  const totalWidth = widths.reduce((sum, width) => sum + width, 0) + tracking * Math.max(0, characters.length - 1);
+  let x = centerX - totalWidth / 2;
+  characters.forEach((character, index) => {
+    context.fillText(character, x, y);
+    x += widths[index] + tracking;
+  });
+}
+
+function makePosterTexture(): Promise<string | null> {
+  return new Promise(resolve => {
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.35);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) {
+      resolve(null);
+      return;
+    }
+
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.fillStyle = "#020309";
+    context.fillRect(0, 0, width, height);
+
+    const random = seededRandom(20261206);
+    const nebula = context.createRadialGradient(width * 0.5, height * 0.48, 0, width * 0.5, height * 0.48, Math.max(width, height) * 0.62);
+    nebula.addColorStop(0, "rgba(42, 48, 76, .16)");
+    nebula.addColorStop(0.6, "rgba(19, 32, 57, .08)");
+    nebula.addColorStop(1, "rgba(0, 0, 0, 0)");
+    context.fillStyle = nebula;
+    context.fillRect(0, 0, width, height);
+
+    for (let index = 0; index < 112; index += 1) {
+      const x = random() * width;
+      const y = random() * height;
+      const radius = 0.45 + random() * 0.85;
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = `rgba(224, 233, 255, ${(0.22 + random() * 0.62).toFixed(2)})`;
+      context.fill();
+    }
+
+    const posterX = width * 0.042;
+    const posterY = height * 0.055;
+    const posterW = width * 0.916;
+    const posterH = height * 0.89;
+    const poster = context.createLinearGradient(posterX, posterY, posterX + posterW, posterY + posterH);
+    poster.addColorStop(0, "rgba(9, 12, 23, .96)");
+    poster.addColorStop(0.52, "rgba(4, 6, 14, .98)");
+    poster.addColorStop(1, "rgba(9, 11, 22, .96)");
+    context.fillStyle = poster;
+    context.fillRect(posterX, posterY, posterW, posterH);
+    context.strokeStyle = "rgba(220, 230, 255, .26)";
+    context.lineWidth = 1;
+    context.strokeRect(posterX + 0.5, posterY + 0.5, posterW - 1, posterH - 1);
+    context.strokeStyle = "rgba(225, 233, 255, .14)";
+    context.strokeRect(posterX + 14, posterY + 14, posterW - 28, posterH - 28);
+
+    const glare = context.createLinearGradient(width * 0.18, height * 0.1, width * 0.82, height * 0.9);
+    glare.addColorStop(0.36, "rgba(255,255,255,0)");
+    glare.addColorStop(0.44, "rgba(220,232,255,.055)");
+    glare.addColorStop(0.46, "rgba(255,255,255,.085)");
+    glare.addColorStop(0.48, "rgba(220,232,255,.025)");
+    glare.addColorStop(0.55, "rgba(255,255,255,0)");
+    context.fillStyle = glare;
+    context.fillRect(posterX, posterY, posterW, posterH);
+
+    const centerX = width / 2;
+    const centerY = height * 0.5;
+    const utilitySize = Math.max(7, Math.min(10, width * 0.011));
+    context.textAlign = "left";
+    context.textBaseline = "middle";
+    context.font = `500 ${utilitySize}px "IBM Plex Mono", ui-monospace, monospace`;
+    context.fillStyle = "rgba(221, 228, 249, .76)";
+    drawTrackedText(context, "A NEW CREATIVE UNIVERSE", centerX, centerY - 118, utilitySize * 0.22);
+
+    const headingSize = Math.max(18, Math.min(62, width * 0.046));
+    context.font = `500 ${headingSize}px "Space Grotesk", Arial, sans-serif`;
+    context.fillStyle = "#f7f8ff";
+    drawTrackedText(context, "WELCOME TO THE", centerX, centerY - 54, headingSize * 0.1);
+
+    const titleSize = Math.max(44, Math.min(147, width * 0.108));
+    context.font = `700 ${titleSize}px "Space Grotesk", Arial, sans-serif`;
+    const titleGradient = context.createLinearGradient(width * 0.26, 0, width * 0.74, 0);
+    titleGradient.addColorStop(0, "#ffffff");
+    titleGradient.addColorStop(0.46, "#e8eaf5");
+    titleGradient.addColorStop(0.76, "#c7d2ee");
+    titleGradient.addColorStop(1, "#ffffff");
+    context.fillStyle = titleGradient;
+    context.shadowColor = "rgba(166,185,240,.18)";
+    context.shadowBlur = Math.min(18, width * 0.014);
+    drawTrackedText(context, "ANYX STUDIO", centerX, centerY + 35, titleSize * -0.045);
+    context.shadowBlur = 0;
+
+    context.font = `500 ${utilitySize}px "IBM Plex Mono", ui-monospace, monospace`;
+    context.fillStyle = "rgba(221, 228, 249, .6)";
+    drawTrackedText(context, "GAMING · DESIGN · MOTION", centerX, centerY + 112, utilitySize * 0.2);
+
+    context.textAlign = "left";
+    context.font = '500 8px "IBM Plex Mono", ui-monospace, monospace';
+    context.fillStyle = "rgba(211,222,247,.38)";
+    context.fillText("ANYX / CREATIVE DIVISION — 001", posterX + 28, posterY + posterH - 24);
+
+    canvas.toBlob(blob => {
+      if (!blob) {
+        try { resolve(canvas.toDataURL("image/webp", 0.9)); }
+        catch { resolve(null); }
+        return;
+      }
+      resolve(URL.createObjectURL(blob));
+    }, "image/webp", 0.9);
+  });
 }
 
 type AnyxLaunchIntroProps = {
@@ -207,6 +302,7 @@ type AnyxLaunchIntroProps = {
 
 export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
   const [shattering, setShattering] = useState(false);
+  const [posterTexture, setPosterTexture] = useState<string | null>(null);
   const onCompleteRef = useRef(onComplete);
   const fracture = useMemo(() => buildFracture(), []);
 
@@ -215,6 +311,35 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
   }, [onComplete]);
 
   useEffect(() => {
+    let active = true;
+    let objectUrl: string | null = null;
+
+    const prepareTexture = async () => {
+      const fontsReady = document.fonts?.ready;
+      if (fontsReady) {
+        await Promise.race([
+          fontsReady,
+          new Promise(resolve => window.setTimeout(resolve, 250))
+        ]);
+      }
+      const texture = await makePosterTexture();
+      if (!active) {
+        if (texture?.startsWith("blob:")) URL.revokeObjectURL(texture);
+        return;
+      }
+      if (texture?.startsWith("blob:")) objectUrl = texture;
+      setPosterTexture(texture);
+    };
+
+    void prepareTexture();
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!posterTexture) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       onCompleteRef.current();
       return;
@@ -225,8 +350,8 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
 
-    const shatterTimer = window.setTimeout(() => setShattering(true), 4800);
-    const finishTimer = window.setTimeout(() => onCompleteRef.current(), 6250);
+    const shatterTimer = window.setTimeout(() => setShattering(true), 4750);
+    const finishTimer = window.setTimeout(() => onCompleteRef.current(), 6150);
 
     return () => {
       window.clearTimeout(shatterTimer);
@@ -234,9 +359,7 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
     };
-  }, []);
-
-  const skipIntro = () => onCompleteRef.current();
+  }, [posterTexture]);
 
   return (
     <div
@@ -253,11 +376,6 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
       <span className="anyx-intro-impact" aria-hidden="true" />
       <div className="anyx-intro-glass-cracks" aria-hidden="true">
         <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-          <defs>
-            <filter id="anyx-glass-edge" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.1" />
-            </filter>
-          </defs>
           <g className="anyx-crack-shadow">
             {[...fracture.crackSegments, ...fracture.radialCracks].map((path, index) =>
               <path d={path} key={`shadow-${index}`} pathLength={1} />
@@ -265,12 +383,8 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
           </g>
           <g className="anyx-crack-highlight">
             {[...fracture.crackSegments, ...fracture.radialCracks].map((path, index) =>
-              <path d={path} key={`highlight-${index}`} pathLength="1" style={{ animationDelay: `${Math.min(index * 0.002, 0.24)}s` }} />
+              <path d={path} key={`highlight-${index}`} pathLength={1} style={{ animationDelay: `${Math.min(index * 0.0007, 0.045)}s` }} />
             )}
-          </g>
-          <g className="anyx-crack-impact-rings">
-            <path d="M 500 424 C 538 419 569 450 570 485 C 574 528 540 557 500 557 C 459 558 428 530 429 489 C 427 454 457 424 500 424" />
-            <path d="M 500 396 C 554 390 596 435 598 485 C 600 537 557 581 500 584 C 446 586 402 543 402 490" />
           </g>
         </svg>
       </div>
@@ -281,6 +395,7 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
             className="anyx-intro-shard"
             key={index}
             style={{
+              backgroundImage: posterTexture ? `url("${posterTexture}")` : "none",
               clipPath: `polygon(${fragment.clip})`,
               WebkitClipPath: `polygon(${fragment.clip})`,
               "--fragment-x": fragment.tx,
@@ -289,15 +404,9 @@ export default function AnyxLaunchIntro({ onComplete }: AnyxLaunchIntroProps) {
               "--fragment-delay": fragment.delay,
               "--fragment-origin": fragment.origin
             } as CSSProperties}
-          >
-            <span className="anyx-intro-shard-art"><IntroArtwork /></span>
-          </span>
+          />
         ))}
       </div>
-
-      <button className="anyx-intro-skip" type="button" onClick={skipIntro}>
-        SKIP INTRO <span aria-hidden="true">↗</span>
-      </button>
     </div>
   );
 }
