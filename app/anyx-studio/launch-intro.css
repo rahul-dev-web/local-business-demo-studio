@@ -297,7 +297,7 @@
 .anyx-launch-intro.is-shattering .anyx-intro-scene { opacity: 0; }
 .anyx-launch-intro.is-shattering .anyx-intro-impact { opacity: 0; }
 .anyx-launch-intro.is-shattering .anyx-intro-glass-cracks { opacity: 0; }
-.anyx-launch-intro.is-shattering .anyx-intro-shards { opacity: 1; }
+.anyx-launch-intro.is-shattering .anyx-intro-shards { visibility: visible; opacity: 1; }
 .anyx-launch-intro.is-shattering .anyx-intro-shard {
   animation: anyx-glass-shard-fall 1.27s cubic-bezier(.42,.02,.78,.38) var(--fragment-delay) forwards;
 }
